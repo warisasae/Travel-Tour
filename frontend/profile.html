@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แก้ไขข้อมูลโปรไฟล์</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"/>
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: sans-serif;
+            background: linear-gradient(135deg, #2A004E, #A1E3F9, #F14A00);
+            margin: 0; padding: 0;
+        }
+        header {
+            background-color: #3674B5;
+            border-bottom: 1px solid #ccc;
+            position: relative;
+            z-index: 10;
+        }
+
+        .top-nav {
+            width: 100%;
+            padding: 10px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-sizing: border-box;
+        }
+
+        .top-nav-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .top-nav-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo a {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            gap: 8px;
+            color: #A1E3F9;
+            font-weight: bold;
+            font-size: 1.4rem;
+        }
+
+        .logo img {
+            height: 40px;
+        }
+
+        .nav-link {
+            color: #A1E3F9;
+            text-decoration: none;
+            font-size: 1rem;
+            padding: 5px 8px;
+            border-radius: 3px;
+        }
+
+        .nav-link:hover {
+            background-color: #578FCA;
+            color: #333;
+        }
+
+        .hamburger {
+            width: 30px;
+            height: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            display: block;
+            height: 3px;
+            background-color: #A1E3F9;
+            border-radius: 2px;
+        }
+
+        .menu {
+            position: absolute;
+            top: 60px;
+            right: 20px;
+            width: 200px;
+            background-color: #fff;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            display: none;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+        }
+
+        .menu.show {
+            display: block;
+        }
+
+        .menu ul {
+            list-style: none;
+            padding: 10px;
+            margin: 0;
+        }
+
+        .menu ul li {
+            margin-bottom: 10px;
+        }
+
+        .menu ul li a {
+            text-decoration: none;
+            color: #333;
+            font-size: 1rem;
+            padding: 8px 12px;
+            display: block;
+            border-radius: 5px;
+        }
+
+        .menu ul li a:hover {
+            background-color: #f0f0f0;
+        }
+
+        .profile-container {
+            background-color: rgba(255, 255, 255, 0.5);
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            max-width: 600px;
+            margin: 40px auto;
+        }
+
+        .profile-container h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #444;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #578FCA;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background-color: #3674B5;
+        }
+    </style>
+</head>
+<body>
+  <header>
+    <div class="top-nav">
+        <div class="top-nav-left">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="images/logo.png" alt="Logo" />ทัวร์พาเที่ยว
+                </a>
+            </div>
+            <a href="index.html" class="nav-link">หน้าหลัก</a>
+            <a href="tours.html" class="nav-link">ค้นหาแพ็คเกจทัวร์</a>
+            <a href="#" class="nav-link">เกี่ยวกับเรา</a>
+        </div>
+        <div class="top-nav-right">
+            <a href="#" class="nav-link"><i class="fas fa-shopping-cart"></i></a>
+            <a href="login.html" class="nav-link">เข้าสู่ระบบ</a>
+            <a href="register.html" class="nav-link">สมัครสมาชิก</a>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </div>
+    <div class="menu" id="popupMenu">
+        <ul>
+            <li><a href="#">การจองของฉัน</a></li>
+            <li><a href="login.html">เข้าสู่ระบบ</a></li>
+            <li><a href="register.html">สมัครสมาชิก</a></li>
+            <li><a href="profile.html">ตั้งค่าบัญชี</a></li>
+        </ul>
+    </div>
+</header>
+    <div class="profile-container">
+        <h2>แก้ไขข้อมูลโปรไฟล์</h2>
+        <form id="editProfileForm">
+            <div class="form-group">
+                <label>ชื่อ-นามสกุล (ภาษาไทย)</label>
+                <input type="text" id="name" required>
+            </div>
+            <div class="form-group">
+                <label>ชื่อ-นามสกุล (ภาษาอังกฤษ)</label>
+                <input type="text" id="englishname" required>
+            </div>
+            <div class="form-group">
+                <label>เพศ</label>
+                <select id="gender" required>
+                    <option value="">-- เลือกเพศ --</option>
+                    <option value="ชาย">ชาย</option>
+                    <option value="หญิง">หญิง</option>
+                    <option value="ไม่ระบุ">ไม่ระบุ</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>วันเดือนปีเกิด</label>
+                <input type="date" id="dob" required>
+            </div>
+            <div class="form-group">
+                <label>สัญชาติ</label>
+                <input type="text" id="nationality" required>
+            </div>
+            <div class="form-group">
+                <label>หมายเลขโทรศัพท์</label>
+                <input type="tel" id="phone" required>
+            </div>
+            <div class="form-group">
+                <label>อีเมล</label>
+                <input type="email" id="email" required>
+            </div>
+            <div class="form-group">
+                <label>ที่อยู่ปัจจุบัน</label>
+                <textarea id="address" rows="3" required></textarea>
+            </div>
+
+            <hr>
+
+            <h3>เปลี่ยนรหัสผ่าน (ถ้าต้องการ)</h3>
+            <div class="form-group">
+                <label>รหัสผ่านใหม่</label>
+                <input type="password" id="newPassword">
+            </div>
+            <div class="form-group">
+                <label>ยืนยันรหัสผ่านใหม่</label>
+                <input type="password" id="confirmNewPassword">
+            </div>
+
+            <button type="submit" class="btn">บันทึกการเปลี่ยนแปลง</button>
+        </form>
+    </div>
+
+    <script>
+        // โหลดข้อมูลผู้ใช้จาก LocalStorage และแสดงในฟอร์ม
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = JSON.parse(localStorage.getItem('user'));
+
+            if (!user) {
+                alert('ไม่พบข้อมูลผู้ใช้ กรุณาเข้าสู่ระบบใหม่');
+                window.location.href = 'login.html';
+                return;
+            }
+
+            document.getElementById('name').value = user.name;
+            document.getElementById('englishname').value = user.englishname;
+            document.getElementById('gender').value = user.gender;
+            document.getElementById('dob').value = user.dob;
+            document.getElementById('nationality').value = user.nationality;
+            document.getElementById('phone').value = user.phone;
+            document.getElementById('email').value = user.email;
+            document.getElementById('address').value = user.address;
+        });
+
+        // บันทึกข้อมูลที่แก้ไข
+        document.getElementById('editProfileForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const user = JSON.parse(localStorage.getItem('user'));
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmNewPassword = document.getElementById('confirmNewPassword').value;
+
+            if (newPassword && newPassword !== confirmNewPassword) {
+                alert('รหัสผ่านใหม่ไม่ตรงกัน');
+                return;
+            }
+
+            const updatedUser = {
+                ...user,
+                name: document.getElementById('name').value,
+                englishname: document.getElementById('englishname').value,
+                gender: document.getElementById('gender').value,
+                dob: document.getElementById('dob').value,
+                nationality: document.getElementById('nationality').value,
+                phone: document.getElementById('phone').value,
+                email: document.getElementById('email').value,
+                address: document.getElementById('address').value,
+                password: newPassword ? newPassword : user.password, // อัพเดทเฉพาะกรณีมีการเปลี่ยนรหัสผ่าน
+            };
+
+            localStorage.setItem('user', JSON.stringify(updatedUser));
+            alert('บันทึกข้อมูลสำเร็จ');
+            window.location.href = 'profile.html';
+        });
+
+        function toggleMenu() {
+        document.getElementById('popupMenu').classList.toggle('show');
+    }
+
+    </script>
+</body>
+</html>

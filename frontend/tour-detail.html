@@ -1,0 +1,1681 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <title>รายละเอียดแพ็คเกจ - ระบบจองทัวร์</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #2A004E, #A1E3F9, #F14A00);
+        }
+
+        header {
+            background-color: #3674B5;
+            border-bottom: 1px solid #ccc;
+            position: relative;
+            z-index: 10;
+            margin-bottom: 30px;
+        }
+
+        .top-nav {
+            width: 100%;
+            padding: 10px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-sizing: border-box;
+        }
+
+        .top-nav-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .top-nav-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo a {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            gap: 8px;
+            color: #A1E3F9;
+            font-weight: bold;
+            font-size: 1.4rem;
+        }
+
+        .logo img {
+            height: 40px;
+        }
+
+        .nav-link {
+            color: #A1E3F9;
+            text-decoration: none;
+            font-size: 1rem;
+            padding: 5px 8px;
+            border-radius: 3px;
+        }
+
+        .nav-link:hover {
+            background-color: #578FCA;
+            color: #333;
+        }
+
+        .hamburger {
+            width: 30px;
+            height: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            display: block;
+            height: 3px;
+            background-color: #A1E3F9;
+            border-radius: 2px;
+        }
+
+        .menu {
+            position: absolute;
+            top: 60px;
+            right: 20px;
+            width: 200px;
+            background-color: #fff;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            display: none;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+        }
+
+        .menu.show {
+            display: block;
+        }
+
+        .menu ul {
+            list-style: none;
+            padding: 10px;
+            margin: 0;
+        }
+
+        .menu ul li {
+            margin-bottom: 10px;
+        }
+
+        .menu ul li a {
+            text-decoration: none;
+            color: #333;
+            font-size: 1rem;
+            padding: 8px 12px;
+            display: block;
+            border-radius: 5px;
+        }
+
+        .menu ul li a:hover {
+            background-color: #f0f0f0;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            background-color: rgba(255, 255, 255, 0.6);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        .detail-container {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .tour-image {
+            flex: 1;
+            margin-top: 10px;
+        }
+
+        .tour-image img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .details-section {
+            flex: 2;
+        }
+
+        .details-section h2 {
+            color: #333;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .price-container {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            font-size: 1.2rem;
+            margin-top: 12px;
+            gap: 10px;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: #888;
+            font-size: 1.5rem;
+        }
+
+        .new-price {
+            color: #e53935;
+            font-weight: bold;
+            font-size: 1.9rem;
+        }
+
+
+        .btn-book {
+            padding: 12px 20px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            margin-top: 15px;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .btn-book:hover {
+            background: #45a049;
+        }
+
+        .info-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .schedule-container,
+        .price-info {
+            flex: 1;
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .schedule-container h3,
+        .price-info h3 {
+            color: #E65100;
+            margin-bottom: 10px;
+        }
+
+        .day-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-top: 20px;
+            color: #333;
+        }
+
+        .schedule-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .schedule-item {
+            background: #f9f9f9;
+            margin: 10px 0;
+            padding: 12px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .schedule-item i {
+            color: #ff3b30;
+            font-size: 1.2rem;
+        }
+
+        .price-info ul {
+            list-style: none;
+            padding-left: 10px;
+        }
+
+        .price-info ul li {
+            margin-bottom: 5px;
+        }
+
+        .price-info ul li::before {
+            content: '✔';
+            color: #28a745;
+            margin-right: 8px;
+        }
+
+        .price-info ul li.excluded::before {
+            content: '✘';
+            color: #dc3545;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="top-nav">
+            <div class="top-nav-left">
+                <div class="logo">
+                    <a href="index.html">
+                        <img src="images/logo.png" alt="Logo" />ทัวร์พาเที่ยว
+                    </a>
+                </div>
+                <a href="index.html" class="nav-link">หน้าหลัก</a>
+                <a href="tours.html" class="nav-link">ค้นหาแพ็คเกจทัวร์</a>
+                <a href="#" class="nav-link">เกี่ยวกับเรา</a>
+            </div>
+            <div class="top-nav-right">
+                <a href="#" class="nav-link"><i class="fas fa-shopping-cart"></i></a>
+                <a href="login.html" class="nav-link">เข้าสู่ระบบ</a>
+                <a href="register.html" class="nav-link">สมัครสมาชิก</a>
+                <div class="hamburger" onclick="toggleMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+        <div class="menu" id="popupMenu">
+            <ul>
+                <li><a href="#">การจองของฉัน</a></li>
+                <li><a href="login.html">เข้าสู่ระบบ</a></li>
+                <li><a href="register.html">สมัครสมาชิก</a></li>
+                <li><a href="profile.html">ตั้งค่าบัญชี</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1>รายละเอียดแพ็คเกจ</h1>
+        <div class="detail-container">
+            <div class="tour-image">
+                <img id="tourImage" src="" alt="รูปภาพทัวร์">
+            </div>
+            <div class="details-section">
+                <h2 id="tourName">กำลังโหลด...</h2>
+                <p><strong>ประเทศ:</strong> <span id="country"></span></p>
+                <p><strong>รหัสทัวร์:</strong> <span id="tourCode"></span></p>
+                <p><strong>ระยะเวลา:</strong> <span id="duration"></span></p>
+                <p class="price-container">
+                    <span class="old-price" id="oldPrice"></span>
+                    <span class="new-price" id="newPrice"></span>
+                </p>
+
+                <p><strong>รายละเอียด:</strong> <span id="description"></span></p>
+                <a href="booking.html" id="bookingLink" class="btn-book"><i class="fas fa-plus"></i> จองเลย!</a>
+            </div>
+        </div>
+
+        <div class="info-container">
+            <div class="schedule-container">
+                <h2>📅 กำหนดการเดินทาง</h2>
+                <div id="schedule"></div>
+            </div>
+
+            <div class="price-info">
+                <h3>อัตราค่าบริการนี้รวม:</h3>
+                <ul id="includedList"></ul>
+                <h3>อัตราค่าบริการนี้ไม่รวม:</h3>
+                <ul id="excludedList"></ul>
+            </div>
+        </div>
+    </div>
+    <script>
+        function toggleMenu() {
+            document.getElementById("popupMenu").classList.toggle("show");
+        }
+
+        const tours = [
+            {
+                "id": 1,
+                "name": "แพ็คเกจทัวร์เขาใหญ่ - ฟาร์มโชคชัย & ปาลิโอ",
+                "country": "ไทย",
+                "code": "TTC2411495",
+                "duration": "2 วัน 1 คืน",
+                "oldPrice": "4,999 บาท",
+                "newPrice": "4,499 บาท",
+                "promotion": "จองก่อน 30 วัน รับส่วนลด 500 บาท",
+                "description": "สัมผัสธรรมชาติใกล้กรุงเทพฯ กับฟาร์มโชคชัยและบรรยากาศสไตล์ยุโรปที่ปาลิโอเขาใหญ่ พักผ่อนในรีสอร์ทสุดหรู พร้อมกิจกรรมสนุก ๆ เช่น ขี่ม้า ดูโชว์รีดนมวัว และชมวิวธรรมชาติของอุทยานแห่งชาติเขาใหญ่",
+                "image": "./images/2.png",
+                "schedule": [
+                    { "day": "DAY 1", "time": "07:00", "activity": "ออกเดินทางจากกรุงเทพฯ โดยรถตู้ปรับอากาศ" },
+                    { "day": "DAY 1", "time": "10:00", "activity": "ถึงฟาร์มโชคชัย ชมฟาร์มวัวและเรียนรู้กระบวนการผลิตนมโค" },
+                    { "day": "DAY 1", "time": "12:00", "activity": "รับประทานอาหารกลางวัน (สเต๊กขึ้นชื่อของฟาร์ม)" },
+                    { "day": "DAY 1", "time": "14:00", "activity": "เที่ยวปาลิโอเขาใหญ่ ช้อปปิ้งและถ่ายภาพ" },
+                    { "day": "DAY 1", "time": "16:00", "activity": "เช็คอินที่โรงแรม รีสอร์ทหรูท่ามกลางขุนเขา" },
+                    { "day": "DAY 1", "time": "18:00", "activity": "รับประทานอาหารเย็นที่ร้านอาหารท้องถิ่น" },
+                    { "day": "DAY 2", "time": "07:00", "activity": "อาหารเช้า ณ โรงแรม" },
+                    { "day": "DAY 2", "time": "09:00", "activity": "เดินทางสู่น้ำตกเหวสุวัต ถ่ายรูปและพักผ่อน" },
+                    { "day": "DAY 2", "time": "11:30", "activity": "เที่ยวชมอุทยานแห่งชาติเขาใหญ่" },
+                    { "day": "DAY 2", "time": "12:30", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 2", "time": "14:00", "activity": "ออกเดินทางกลับกรุงเทพฯ" },
+                    { "day": "DAY 2", "time": "17:00", "activity": "เดินทางถึงกรุงเทพฯ โดยสวัสดิภาพ" }
+                ],
+                "included": [
+                    "ค่ารถตู้ปรับอากาศไป-กลับ",
+                    "ที่พักรีสอร์ท 1 คืน พร้อมอาหารเช้า",
+                    "ค่าเข้าชมสถานที่ทั้งหมด",
+                    "อาหาร 4 มื้อ",
+                    "ไกด์นำเที่ยว",
+                    "ประกันการเดินทาง"
+                ],
+                "excluded": [
+                    "ค่าใช้จ่ายส่วนตัว เช่น ของฝาก เครื่องดื่มแอลกอฮอล์",
+                    "ทิปไกด์และคนขับรถ"
+                ]
+            },
+            {
+                "id": 2,
+                "name": "แพ็คเกจทัวร์สุโขทัย - เมืองมรดกโลก",
+                "country": "ไทย",
+                "code": "TTC2411496",
+                "duration": "3 วัน 2 คืน",
+                "oldPrice": "6,999 บาท",
+                "newPrice": "6,299 บาท",
+                "promotion": "จองก่อน 60 วัน ลด 10%",
+                "description": "ท่องเที่ยวเมืองมรดกโลก สัมผัสความงดงามของโบราณสถาน และเรียนรู้ประวัติศาสตร์ไทย พร้อมเดินเล่นตลาดโบราณ ชิมอาหารท้องถิ่นที่หาทานได้ยาก",
+                "image": "./images/3.png",
+                "schedule": [
+                    { "day": "DAY 1", "time": "06:00", "activity": "ออกเดินทางจากกรุงเทพฯ โดยรถบัส VIP" },
+                    { "day": "DAY 1", "time": "12:00", "activity": "รับประทานอาหารกลางวัน ณ ร้านอาหารท้องถิ่น" },
+                    { "day": "DAY 1", "time": "14:00", "activity": "เที่ยวชมอุทยานประวัติศาสตร์สุโขทัย เยี่ยมชมวัดมหาธาตุ" },
+                    { "day": "DAY 1", "time": "16:30", "activity": "เช็คอินเข้าที่พักในเมืองสุโขทัย" },
+                    { "day": "DAY 1", "time": "18:30", "activity": "รับประทานอาหารเย็นและเดินเล่นตลาดโบราณ" },
+                    { "day": "DAY 2", "time": "07:00", "activity": "อาหารเช้า ณ โรงแรม" },
+                    { "day": "DAY 2", "time": "09:00", "activity": "เที่ยวชมวัดศรีชุม ชมพระพูดได้" },
+                    { "day": "DAY 2", "time": "12:00", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 2", "time": "14:00", "activity": "เที่ยวชมพิพิธภัณฑ์สถานแห่งชาติรามคำแหง" },
+                    { "day": "DAY 2", "time": "17:00", "activity": "พักผ่อนตามอัธยาศัยที่รีสอร์ท" },
+                    { "day": "DAY 2", "time": "19:00", "activity": "รับประทานอาหารเย็นแบบขันโตก" },
+                    { "day": "DAY 3", "time": "07:00", "activity": "อาหารเช้า" },
+                    { "day": "DAY 3", "time": "09:00", "activity": "เช็คเอาท์ ออกเดินทางกลับกรุงเทพฯ" },
+                    { "day": "DAY 3", "time": "12:00", "activity": "แวะพักรับประทานอาหารกลางวัน" },
+                    { "day": "DAY 3", "time": "18:00", "activity": "เดินทางถึงกรุงเทพฯ โดยสวัสดิภาพ" }
+                ],
+                "included": [
+                    "ค่ารถบัส VIP ไป-กลับ",
+                    "ที่พักโรงแรม 2 คืน พร้อมอาหารเช้า",
+                    "ค่าเข้าชมสถานที่ทั้งหมด",
+                    "อาหาร 6 มื้อ",
+                    "ไกด์นำเที่ยว",
+                    "ประกันการเดินทาง"
+                ],
+                "excluded": [
+                    "ค่าใช้จ่ายส่วนตัว เช่น ของฝาก เครื่องดื่มแอลกอฮอล์",
+                    "ทิปไกด์และคนขับรถ"
+                ]
+            },
+            {
+                "id": 3,
+                "name": "แพ็คเกจทัวร์หัวหิน - ชะอำ",
+                "country": "ไทย",
+                "code": "TTC2411497",
+                "duration": "2 วัน 1 คืน",
+                "oldPrice": "3,999 บาท",
+                "newPrice": "3,699 บาท",
+                "promotion": "จองก่อน 30 วัน รับส่วนลด 300 บาท",
+                "description": "เพลิดเพลินกับชายหาดหัวหิน เมืองตากอากาศยอดนิยมของไทย เที่ยวชมตลาดน้ำหัวหิน สนุกสนานกับสวนน้ำวานา นาวา และสัมผัสบรรยากาศย้อนยุคที่เพลินวาน",
+                "image": "./images/4.png",
+                "schedule": [
+                    { "day": "DAY 1", "time": "07:30", "activity": "ออกเดินทางจากกรุงเทพฯ โดยรถตู้ปรับอากาศ" },
+                    { "day": "DAY 1", "time": "11:00", "activity": "ถึงหัวหิน เที่ยวตลาดน้ำหัวหิน" },
+                    { "day": "DAY 1", "time": "12:30", "activity": "รับประทานอาหารกลางวัน ณ ร้านอาหารริมทะเล" },
+                    { "day": "DAY 1", "time": "14:00", "activity": "เช็คอินเข้าที่พัก" },
+                    { "day": "DAY 1", "time": "16:00", "activity": "เที่ยวเพลินวาน ถ่ายรูปสไตล์ย้อนยุค" },
+                    { "day": "DAY 1", "time": "19:00", "activity": "รับประทานอาหารเย็น" },
+                    { "day": "DAY 2", "time": "07:00", "activity": "อาหารเช้า ณ โรงแรม" },
+                    { "day": "DAY 2", "time": "09:00", "activity": "สนุกกับสวนน้ำวานา นาวา" },
+                    { "day": "DAY 2", "time": "12:30", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 2", "time": "14:00", "activity": "เดินทางกลับกรุงเทพฯ" },
+                    { "day": "DAY 2", "time": "18:00", "activity": "เดินทางถึงกรุงเทพฯ โดยสวัสดิภาพ" }
+                ],
+                "included": [
+                    "ค่ารถตู้ปรับอากาศไป-กลับ",
+                    "ที่พักโรงแรม 1 คืน พร้อมอาหารเช้า",
+                    "ค่าเข้าชมสถานที่ทั้งหมด",
+                    "อาหาร 4 มื้อ",
+                    "ไกด์นำเที่ยว",
+                    "ประกันการเดินทาง"
+                ],
+                "excluded": [
+                    "ค่าใช้จ่ายส่วนตัว เช่น ของฝาก เครื่องดื่มแอลกอฮอล์",
+                    "ทิปไกด์และคนขับรถ"
+                ]
+            },
+            {
+                "id": 4,
+                "name": "แพ็คเกจทัวร์ตราด - เกาะช้าง",
+                "country": "ไทย",
+                "code": "TTC2411527",
+                "duration": "3 วัน 2 คืน",
+                "oldPrice": "7,500 บาท",
+                "newPrice": "7,000 บาท",
+                "promotion": "จองล่วงหน้า 30 วัน ลด 500 บาท",
+                "description": "ผ่อนคลายกับทะเลอันสวยงามของเกาะช้าง สนุกกับกิจกรรมชายหาด ดำน้ำดูปะการัง ชมวิถีชีวิตของชาวประมง และสัมผัสธรรมชาติที่น้ำตกคลองพลู",
+                "image": "./images/5.png",
+                "schedule": [
+                    { "day": "DAY 1", "time": "06:00", "activity": "ออกเดินทางจากกรุงเทพฯ โดยรถบัสปรับอากาศ" },
+                    { "day": "DAY 1", "time": "11:00", "activity": "ถึงท่าเรือเฟอร์รี่ข้ามไปเกาะช้าง" },
+                    { "day": "DAY 1", "time": "12:30", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 1", "time": "14:00", "activity": "เช็คอินที่รีสอร์ท" },
+                    { "day": "DAY 1", "time": "16:00", "activity": "เดินทางสู่หาดทรายขาว พักผ่อนตามอัธยาศัย" },
+                    { "day": "DAY 1", "time": "19:00", "activity": "รับประทานอาหารเย็นและชมบรรยากาศทะเลยามค่ำคืน" },
+                    { "day": "DAY 2", "time": "07:00", "activity": "อาหารเช้า ณ รีสอร์ท" },
+                    { "day": "DAY 2", "time": "09:00", "activity": "เที่ยวจุดชมวิวไก่แบ้" },
+                    { "day": "DAY 2", "time": "10:30", "activity": "เดินทางสู่น้ำตกคลองพลู" },
+                    { "day": "DAY 2", "time": "12:00", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 2", "time": "14:00", "activity": "ล่องเรือชมหมู่บ้านชาวประมงบางเบ้า" },
+                    { "day": "DAY 2", "time": "18:00", "activity": "รับประทานอาหารเย็น" },
+                    { "day": "DAY 3", "time": "07:00", "activity": "อาหารเช้า" },
+                    { "day": "DAY 3", "time": "09:00", "activity": "เช็คเอาท์ ออกเดินทางกลับ" },
+                    { "day": "DAY 3", "time": "12:00", "activity": "ขึ้นเรือเฟอร์รี่กลับฝั่ง" },
+                    { "day": "DAY 3", "time": "18:00", "activity": "เดินทางถึงกรุงเทพฯ โดยสวัสดิภาพ" }
+                ],
+                "included": [
+                    "ค่ารถ",
+                    "เรือเฟอร์รี่",
+                    "ที่พัก",
+                    "อาหาร",
+                    "ไกด์",
+                    "ค่าเข้าชมสถานที่"
+                ],
+                "excluded": [
+                    "ค่าใช้จ่ายส่วนตัว",
+                    "ทิปไกด์และคนขับรถ"
+                ]
+            },
+            {
+                "id": 5,
+                "name": "แพ็คเกจทัวร์น่าน - ปัว & ดอยเสมอดาว",
+                "country": "ไทย",
+                "code": "TTC2411528",
+                "duration": "3 วัน 2 คืน",
+                "oldPrice": "6,800 บาท",
+                "newPrice": "6,200 บาท",
+                "promotion": "จองก่อน 45 วัน ลด 600 บาท",
+                "description": "สัมผัสเสน่ห์ของเมืองน่าน เที่ยวชมวัดเก่าแก่ สัมผัสทะเลหมอกที่ดอยเสมอดาว และขับรถเที่ยวเส้นทางถนนลอยฟ้าบ่อเกลือที่สวยงาม",
+                "image": "./images/6.png",
+                "schedule": [
+                    { "day": "DAY 1", "time": "07:00", "activity": "ออกเดินทางจากกรุงเทพฯ" },
+                    { "day": "DAY 1", "time": "12:00", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 1", "time": "14:30", "activity": "เที่ยววัดภูมินทร์" },
+                    { "day": "DAY 1", "time": "16:30", "activity": "เดินทางสู่อำเภอปัว" },
+                    { "day": "DAY 1", "time": "18:00", "activity": "รับประทานอาหารเย็น" },
+                    { "day": "DAY 2", "time": "05:00", "activity": "เดินทางสู่ดอยเสมอดาว ชมทะเลหมอก" },
+                    { "day": "DAY 2", "time": "08:00", "activity": "รับประทานอาหารเช้า" },
+                    { "day": "DAY 2", "time": "10:00", "activity": "เที่ยวถนนลอยฟ้าบ่อเกลือ" },
+                    { "day": "DAY 2", "time": "12:00", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 2", "time": "14:00", "activity": "พักผ่อนที่รีสอร์ท" },
+                    { "day": "DAY 2", "time": "19:00", "activity": "รับประทานอาหารเย็น" },
+                    { "day": "DAY 3", "time": "07:00", "activity": "อาหารเช้า" },
+                    { "day": "DAY 3", "time": "09:00", "activity": "ออกเดินทางกลับ" },
+                    { "day": "DAY 3", "time": "18:00", "activity": "เดินทางถึงกรุงเทพฯ" }
+                ],
+                "included": [
+                    "ค่ารถ",
+                    "ที่พัก",
+                    "อาหาร",
+                    "ค่าเข้าชมสถานที่",
+                    "ไกด์"
+                ],
+                "excluded": [
+                    "ค่าใช้จ่ายส่วนตัว",
+                    "ทิปไกด์และคนขับรถ"
+                ]
+            }, {
+                "id": 6,
+                "name": "แพ็คเกจทัวร์แม่ฮ่องสอน - ปาย & ปางอุ๋ง",
+                "country": "ไทย",
+                "code": "TTC2411529",
+                "duration": "4 วัน 3 คืน",
+                "oldPrice": "9,500 บาท",
+                "newPrice": "8,700 บาท",
+                "promotion": "จองล่วงหน้า 30 วัน ลด 800 บาท",
+                "description": "เที่ยวเหนือสุดแดนไทย สัมผัสอากาศหนาวเย็นที่ปางอุ๋ง ล่องแพชมธรรมชาติ ชิมชาในหมู่บ้านรักไทย และเดินเล่นถนนคนเดินปายที่ขึ้นชื่อ",
+                "image": "./images/7.png",
+                "schedule": [
+                    { "day": "DAY 1", "time": "06:00", "activity": "ออกเดินทางจากกรุงเทพฯ สู่เชียงใหม่" },
+                    { "day": "DAY 1", "time": "12:00", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 1", "time": "15:00", "activity": "เดินทางสู่ปาย" },
+                    { "day": "DAY 1", "time": "17:00", "activity": "เดินเล่นถนนคนเดินปาย" },
+                    { "day": "DAY 2", "time": "06:00", "activity": "ชมพระอาทิตย์ขึ้นที่ปางอุ๋ง" },
+                    { "day": "DAY 2", "time": "08:00", "activity": "รับประทานอาหารเช้า" },
+                    { "day": "DAY 2", "time": "10:00", "activity": "เที่ยวหมู่บ้านรักไทย ชิมชาและสัมผัสวัฒนธรรมจีนยูนนาน" },
+                    { "day": "DAY 2", "time": "12:00", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 2", "time": "15:00", "activity": "เดินทางสู่สะพานประวัติศาสตร์ท่าปาย" },
+                    { "day": "DAY 2", "time": "18:00", "activity": "รับประทานอาหารเย็น" },
+                    { "day": "DAY 3", "time": "07:00", "activity": "อาหารเช้า" },
+                    { "day": "DAY 3", "time": "09:00", "activity": "เดินเล่นตลาดท้องถิ่น" },
+                    { "day": "DAY 3", "time": "12:00", "activity": "ออกเดินทางกลับ" },
+                    { "day": "DAY 3", "time": "18:00", "activity": "เดินทางถึงเชียงใหม่" },
+                    { "day": "DAY 4", "time": "08:00", "activity": "ออกเดินทางกลับกรุงเทพฯ" },
+                    { "day": "DAY 4", "time": "18:00", "activity": "เดินทางถึงกรุงเทพฯ" }
+                ],
+                "included": [
+                    "ค่ารถ",
+                    "ที่พัก",
+                    "อาหาร",
+                    "ค่าเข้าชมสถานที่",
+                    "ไกด์"
+                ],
+                "excluded": [
+                    "ค่าใช้จ่ายส่วนตัว",
+                    "ทิปไกด์และคนขับรถ"
+                ]
+            }, {
+                "id": 7,
+                "name": "แพ็คเกจทัวร์อุบลราชธานี - สามพันโบก & วัดสิรินธรวราราม",
+                "country": "ไทย",
+                "code": "TTC2411530",
+                "duration": "3 วัน 2 คืน",
+                "oldPrice": "6,900 บาท",
+                "newPrice": "6,400 บาท",
+                "promotion": "จองก่อน 30 วัน ลด 500 บาท",
+                "description": "ท่องเที่ยวดินแดนมหัศจรรย์ของสามพันโบก ชมความงามของแสงแรกที่ผาแต้ม และเยี่ยมชมวัดสิรินธรวรารามภูพร้าว วัดที่มีการตกแต่งแสงไฟงดงามยามค่ำคืน",
+                "image": "./images/8.png",
+                "schedule": [
+                    { "day": "DAY 1", "time": "07:00", "activity": "ออกเดินทางจากกรุงเทพฯ โดยเครื่องบิน" },
+                    { "day": "DAY 1", "time": "09:00", "activity": "ถึงอุบลราชธานี นำเที่ยวตลาดสดเทศบาล" },
+                    { "day": "DAY 1", "time": "12:00", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 1", "time": "14:00", "activity": "เช็คอินที่พักและพักผ่อนตามอัธยาศัย" },
+                    { "day": "DAY 1", "time": "17:30", "activity": "เยี่ยมชมวัดสิรินธรวรารามภูพร้าว" },
+                    { "day": "DAY 1", "time": "19:00", "activity": "รับประทานอาหารเย็น" },
+                    { "day": "DAY 2", "time": "05:30", "activity": "ชมพระอาทิตย์ขึ้นที่ผาแต้ม" },
+                    { "day": "DAY 2", "time": "07:00", "activity": "อาหารเช้า" },
+                    { "day": "DAY 2", "time": "09:00", "activity": "เดินทางสู่สามพันโบก ชมแกรนด์แคนยอนเมืองไทย" },
+                    { "day": "DAY 2", "time": "12:30", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 2", "time": "14:00", "activity": "เที่ยวชมแหล่งธรรมชาติอื่น ๆ" },
+                    { "day": "DAY 2", "time": "18:00", "activity": "รับประทานอาหารเย็นและพักผ่อน" },
+                    { "day": "DAY 3", "time": "07:00", "activity": "อาหารเช้า" },
+                    { "day": "DAY 3", "time": "09:00", "activity": "ออกเดินทางกลับกรุงเทพฯ" },
+                    { "day": "DAY 3", "time": "12:00", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 3", "time": "15:00", "activity": "เดินทางถึงกรุงเทพฯ โดยสวัสดิภาพ" }
+                ],
+                "included": [
+                    "ตั๋วเครื่องบินไป-กลับ",
+                    "ค่ารถ",
+                    "ที่พัก",
+                    "อาหาร",
+                    "ไกด์",
+                    "ค่าเข้าชมสถานที่"
+                ],
+                "excluded": [
+                    "ค่าใช้จ่ายส่วนตัว",
+                    "ทิปไกด์และคนขับรถ"
+                ]
+            },
+            {
+                "id": 8,
+                "name": "แพ็คเกจทัวร์เขาค้อ - ภูทับเบิก",
+                "country": "ไทย",
+                "code": "TTC2411531",
+                "duration": "3 วัน 2 คืน",
+                "oldPrice": "6,500 บาท",
+                "newPrice": "5,800 บาท",
+                "promotion": "จองก่อน 45 วัน ลด 700 บาท",
+                "description": "สัมผัสอากาศหนาวเย็นและวิวทะเลหมอกสุดอลังการที่ภูทับเบิกและเขาค้อ เที่ยวชมพระธาตุผาซ่อนแก้ว และแวะเยี่ยมชมทุ่งกังหันลมที่เต็มไปด้วยทุ่งดอกไม้และบรรยากาศสดชื่น",
+                "image": "./images/9.png",
+                "schedule": [
+                    { "day": "DAY 1", "time": "06:00", "activity": "ออกเดินทางจากกรุงเทพฯ โดยรถตู้ปรับอากาศ" },
+                    { "day": "DAY 1", "time": "12:00", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 1", "time": "14:00", "activity": "เที่ยวชมพระธาตุผาซ่อนแก้ว" },
+                    { "day": "DAY 1", "time": "16:00", "activity": "เยี่ยมชมทุ่งกังหันลมเขาค้อ" },
+                    { "day": "DAY 1", "time": "18:00", "activity": "เช็คอินเข้าที่พัก และรับประทานอาหารเย็น" },
+                    { "day": "DAY 2", "time": "05:30", "activity": "เดินทางสู่จุดชมวิวทะเลหมอกที่ภูทับเบิก" },
+                    { "day": "DAY 2", "time": "07:00", "activity": "อาหารเช้า ณ รีสอร์ท" },
+                    { "day": "DAY 2", "time": "10:00", "activity": "เที่ยวชมสวนดอกไม้และวิถีชีวิตชาวเขา" },
+                    { "day": "DAY 2", "time": "12:00", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 2", "time": "14:00", "activity": "พักผ่อนตามอัธยาศัย หรือเดินเล่นในตลาดท้องถิ่น" },
+                    { "day": "DAY 2", "time": "18:00", "activity": "รับประทานอาหารเย็น" },
+                    { "day": "DAY 3", "time": "07:00", "activity": "อาหารเช้า" },
+                    { "day": "DAY 3", "time": "09:00", "activity": "ออกเดินทางกลับ" },
+                    { "day": "DAY 3", "time": "12:00", "activity": "แวะรับประทานอาหารกลางวัน" },
+                    { "day": "DAY 3", "time": "17:00", "activity": "เดินทางถึงกรุงเทพฯ โดยสวัสดิภาพ" }
+                ],
+                "included": [
+                    "ค่ารถ",
+                    "ที่พัก",
+                    "อาหาร",
+                    "ไกด์",
+                    "ค่าเข้าชมสถานที่"
+                ],
+                "excluded": [
+                    "ค่าใช้จ่ายส่วนตัว",
+                    "ทิปไกด์และคนขับรถ"
+                ]
+            },
+            {
+                "id": 9,
+                "name": "แพ็คเกจทัวร์เกาะสมุย - เกาะพะงัน & เกาะเต่า",
+                "country": "ไทย",
+                "code": "TTC2411532",
+                "duration": "4 วัน 3 คืน",
+                "oldPrice": "12,900 บาท",
+                "newPrice": "11,900 บาท",
+                "promotion": "จองก่อน 60 วัน ลด 1,000 บาท",
+                "description": "เพลิดเพลินกับทะเลอันงดงามของเกาะสมุย สนุกกับปาร์ตี้ฟูลมูนที่เกาะพะงัน และดำดิ่งสู่โลกใต้ทะเลที่เกาะเต่า พร้อมชมวิวพาโนรามาที่จุดชมวิวลาดเกาะเต่า",
+                "image": "./images/10.png",
+                "schedule": [
+                    { "day": "DAY 1", "time": "07:00", "activity": "ออกเดินทางจากสนามบินสุวรรณภูมิ" },
+                    { "day": "DAY 1", "time": "10:00", "activity": "ถึงเกาะสมุย เช็คอินที่พัก" },
+                    { "day": "DAY 1", "time": "12:00", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 1", "time": "14:00", "activity": "เที่ยวหาดเฉวง เล่นน้ำและพักผ่อน" },
+                    { "day": "DAY 1", "time": "18:00", "activity": "รับประทานอาหารเย็น" },
+                    { "day": "DAY 2", "time": "07:00", "activity": "อาหารเช้า ณ รีสอร์ท" },
+                    { "day": "DAY 2", "time": "09:00", "activity": "ออกเดินทางสู่เกาะพะงัน" },
+                    { "day": "DAY 2", "time": "11:00", "activity": "เที่ยวหาดริ้น และชมบรรยากาศของฟูลมูนปาร์ตี้ (หากตรงกับวันจัดงาน)" },
+                    { "day": "DAY 2", "time": "12:30", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 2", "time": "16:00", "activity": "เดินทางกลับเกาะสมุย" },
+                    { "day": "DAY 2", "time": "19:00", "activity": "รับประทานอาหารเย็น" },
+                    { "day": "DAY 3", "time": "07:00", "activity": "อาหารเช้า" },
+                    { "day": "DAY 3", "time": "08:30", "activity": "เดินทางไปเกาะเต่า" },
+                    { "day": "DAY 3", "time": "10:00", "activity": "ดำน้ำชมปะการังที่อ่าวฉลาม" },
+                    { "day": "DAY 3", "time": "12:00", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 3", "time": "14:00", "activity": "เที่ยวชมจุดชมวิวลาดเกาะเต่า" },
+                    { "day": "DAY 3", "time": "18:00", "activity": "รับประทานอาหารเย็น" },
+                    { "day": "DAY 4", "time": "07:00", "activity": "อาหารเช้า" },
+                    { "day": "DAY 4", "time": "09:00", "activity": "เช็คเอาท์ ออกเดินทางกลับ" },
+                    { "day": "DAY 4", "time": "12:00", "activity": "เดินทางถึงกรุงเทพฯ โดยสวัสดิภาพ" }
+                ],
+                "included": [
+                    "ตั๋วเครื่องบินไป-กลับ",
+                    "ค่ารถ",
+                    "ที่พัก",
+                    "อาหาร",
+                    "ไกด์",
+                    "ค่าเข้าชมสถานที่"
+                ],
+                "excluded": [
+                    "ค่าใช้จ่ายส่วนตัว",
+                    "ทิปไกด์และคนขับรถ"
+                ]
+            }, {
+                "id": 10,
+                "name": "แพ็คเกจทัวร์ระนอง - เกาะนาวโอพี",
+                "country": "ไทย",
+                "code": "TTC2411533",
+                "duration": "3 วัน 2 คืน",
+                "oldPrice": "10,500 บาท",
+                "newPrice": "9,700 บาท",
+                "promotion": "จองก่อน 30 วัน ลด 800 บาท",
+                "description": "เที่ยวชมธรรมชาติที่เกาะนาวโอพี ชายหาดสีขาวน้ำทะเลใส สนุกกับการดำน้ำดูปะการัง และสัมผัสการแช่น้ำพุร้อนธรรมชาติที่บ่อน้ำพุร้อนรักษะวาริน",
+                "image": "./images/11.png",
+                "schedule": [
+                    { "day": "DAY 1", "time": "07:00", "activity": "ออกเดินทางจากกรุงเทพฯ ไปสนามบินระนอง" },
+                    { "day": "DAY 1", "time": "10:00", "activity": "ถึงระนอง เดินทางสู่เกาะนาวโอพี" },
+                    { "day": "DAY 1", "time": "12:00", "activity": "รับประทานอาหารกลางวันบนเกาะ" },
+                    { "day": "DAY 1", "time": "14:00", "activity": "เล่นน้ำและดำน้ำดูปะการัง" },
+                    { "day": "DAY 1", "time": "18:00", "activity": "รับประทานอาหารเย็น" },
+                    { "day": "DAY 2", "time": "07:00", "activity": "อาหารเช้า" },
+                    { "day": "DAY 2", "time": "09:00", "activity": "แช่น้ำพุร้อนรักษะวาริน" },
+                    { "day": "DAY 2", "time": "12:00", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 2", "time": "14:00", "activity": "เดินเล่นที่หาดหงส์ทอง" },
+                    { "day": "DAY 2", "time": "18:00", "activity": "รับประทานอาหารเย็น" },
+                    { "day": "DAY 3", "time": "07:00", "activity": "อาหารเช้า" },
+                    { "day": "DAY 3", "time": "09:00", "activity": "เดินทางกลับสนามบินระนอง" },
+                    { "day": "DAY 3", "time": "12:00", "activity": "เดินทางถึงกรุงเทพฯ โดยสวัสดิภาพ" }
+                ],
+                "included": [
+                    "ตั๋วเครื่องบินไป-กลับ",
+                    "ค่ารถ",
+                    "ที่พัก",
+                    "อาหาร",
+                    "ไกด์",
+                    "ค่าเข้าชมสถานที่"
+                ],
+                "excluded": [
+                    "ค่าใช้จ่ายส่วนตัว",
+                    "ทิปไกด์และคนขับรถ"
+                ]
+            }, {
+                "id": 11,
+                "name": "แพ็คเกจทัวร์บาหลี - วิหารอูลูวาตู & ทะเลสาบบาตูร์",
+                "country": "อินโดนีเซีย",
+                "code": "TTC2411534",
+                "duration": "4 วัน 3 คืน",
+                "oldPrice": "18,900 บาท",
+                "newPrice": "17,900 บาท",
+                "promotion": "จองก่อน 45 วัน ลด 1,000 บาท",
+                "description": "สัมผัสมนต์เสน่ห์แห่งบาหลี เที่ยวชมวิหารทานาล็อตที่ตั้งอยู่กลางทะเล แวะเยี่ยมชมหมู่บ้านอูบุด และชมวิวสุดตระการตาของทะเลสาบบาตูร์",
+                "image": "./images/12.png",
+                "schedule": [
+                    { "day": "DAY 1", "time": "07:00", "activity": "ออกเดินทางจากสนามบินสุวรรณภูมิ" },
+                    { "day": "DAY 1", "time": "12:00", "activity": "เดินทางถึงบาหลี รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 1", "time": "14:00", "activity": "เที่ยวชมหมู่บ้านอูบุด และวัดกลางน้ำทานาล็อต" },
+                    { "day": "DAY 1", "time": "18:00", "activity": "รับประทานอาหารเย็น" },
+                    { "day": "DAY 2", "time": "07:00", "activity": "อาหารเช้า ณ รีสอร์ท" },
+                    { "day": "DAY 2", "time": "09:00", "activity": "เยี่ยมชมทะเลสาบบาตูร์ และวิวภูเขาไฟบาตูร์" },
+                    { "day": "DAY 2", "time": "12:00", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 2", "time": "14:00", "activity": "เที่ยวชมวิหารอูลูวาตู และชมการแสดงระบำไฟ" },
+                    { "day": "DAY 2", "time": "18:00", "activity": "รับประทานอาหารเย็น" },
+                    { "day": "DAY 3", "time": "07:00", "activity": "อาหารเช้า" },
+                    { "day": "DAY 3", "time": "09:00", "activity": "เที่ยวชมตลาดพื้นเมืองบาหลี" },
+                    { "day": "DAY 3", "time": "12:00", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 3", "time": "14:00", "activity": "พักผ่อนตามอัธยาศัย หรือเดินเล่นชายหาด" },
+                    { "day": "DAY 3", "time": "18:00", "activity": "รับประทานอาหารเย็น" },
+                    { "day": "DAY 4", "time": "07:00", "activity": "อาหารเช้า" },
+                    { "day": "DAY 4", "time": "09:00", "activity": "ออกเดินทางกลับ" },
+                    { "day": "DAY 4", "time": "14:00", "activity": "เดินทางถึงกรุงเทพฯ โดยสวัสดิภาพ" }
+                ],
+                "included": [
+                    "ตั๋วเครื่องบินไป-กลับ",
+                    "ค่ารถ",
+                    "ที่พัก",
+                    "อาหาร",
+                    "ไกด์",
+                    "ค่าเข้าชมสถานที่"
+                ],
+                "excluded": [
+                    "ค่าใช้จ่ายส่วนตัว",
+                    "ทิปไกด์และคนขับรถ"
+                ]
+            },
+            {
+                "id": 12,
+                "name": "แพ็คเกจทัวร์ฮ่องกง - ดิสนีย์แลนด์ & วัดแชกง",
+                "country": "ฮ่องกง",
+                "code": "TTC2411535",
+                "duration": "3 วัน 2 คืน",
+                "oldPrice": "22,900 บาท",
+                "newPrice": "21,400 บาท",
+                "promotion": "จองก่อน 60 วัน ลด 1,500 บาท",
+                "description": "สนุกสนานไปกับโลกแห่งจินตนาการที่ฮ่องกงดิสนีย์แลนด์ เพลิดเพลินกับเครื่องเล่นสุดตื่นเต้น เดินเที่ยวชมเมืองฮ่องกงจาก วิคตอเรียพีค และเสริมสิริมงคลที่ วัดแชกง สุดท้าย ช้อปปิ้งที่ย่านดัง จิมซาจุ่ย",
+                "image": "./images/13.png",
+                "schedule": [
+                    { "day": "DAY 1", "time": "07:00", "activity": "ออกเดินทางจากสนามบินสุวรรณภูมิ" },
+                    { "day": "DAY 1", "time": "11:00", "activity": "เดินทางถึงฮ่องกง รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 1", "time": "13:00", "activity": "เที่ยวฮ่องกงดิสนีย์แลนด์ เต็มวัน" },
+                    { "day": "DAY 1", "time": "19:00", "activity": "รับประทานอาหารเย็นและเดินทางเข้าที่พัก" },
+                    { "day": "DAY 2", "time": "07:00", "activity": "อาหารเช้า ณ โรงแรม" },
+                    { "day": "DAY 2", "time": "09:00", "activity": "เที่ยวชมวัดแชกง ขอพรเสริมโชคลาภ" },
+                    { "day": "DAY 2", "time": "12:00", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 2", "time": "14:00", "activity": "ขึ้นชมวิวเมืองที่วิคตอเรียพีค" },
+                    { "day": "DAY 2", "time": "18:00", "activity": "รับประทานอาหารเย็น และเดินช้อปปิ้งที่ย่านจิมซาจุ่ย" },
+                    { "day": "DAY 3", "time": "07:00", "activity": "อาหารเช้า" },
+                    { "day": "DAY 3", "time": "09:00", "activity": "ออกเดินทางกลับกรุงเทพฯ" },
+                    { "day": "DAY 3", "time": "14:00", "activity": "เดินทางถึงกรุงเทพฯ โดยสวัสดิภาพ" }
+                ],
+                "included": [
+                    "ตั๋วเครื่องบินไป-กลับ",
+                    "ค่ารถ",
+                    "ที่พัก",
+                    "อาหาร",
+                    "ไกด์",
+                    "ค่าเข้าชมสถานที่"
+                ],
+                "excluded": [
+                    "ค่าใช้จ่ายส่วนตัว",
+                    "ทิปไกด์และคนขับรถ"
+                ]
+            },
+            {
+                "id": 13,
+                "name": "แพ็คเกจทัวร์ไต้หวัน - ไทเป & ทะเลสาบสุริยันจันทรา",
+                "country": "ไต้หวัน",
+                "code": "TTC2411536",
+                "duration": "4 วัน 3 คืน",
+                "oldPrice": "19,900 บาท",
+                "newPrice": "18,700 บาท",
+                "promotion": "จองก่อน 45 วัน ลด 1,200 บาท",
+                "description": "สัมผัสเสน่ห์ของไทเป ชมวิวที่ ตึกไทเป 101 เดินเที่ยวอุทยานหินธรรมชาติ เย่หลิว ล่องเรือชมความงามของ ทะเลสาบสุริยันจันทรา และชิมอาหารท้องถิ่นที่ ตลาดกลางคืนซีเหมินติง",
+                "image": "./images/14.png",
+                "schedule": [
+                    { "day": "DAY 1", "time": "07:00", "activity": "ออกเดินทางจากสนามบินสุวรรณภูมิ" },
+                    { "day": "DAY 1", "time": "11:00", "activity": "เดินทางถึงไต้หวัน รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 1", "time": "13:00", "activity": "เที่ยวชมอุทยานหินเย่หลิว" },
+                    { "day": "DAY 1", "time": "17:00", "activity": "รับประทานอาหารเย็น และเดินเล่นที่ตลาดกลางคืนซีเหมินติง" },
+                    { "day": "DAY 2", "time": "07:00", "activity": "อาหารเช้า ณ โรงแรม" },
+                    { "day": "DAY 2", "time": "09:00", "activity": "ล่องเรือชมทะเลสาบสุริยันจันทรา" },
+                    { "day": "DAY 2", "time": "12:00", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 2", "time": "14:00", "activity": "เที่ยววัดพระถังซัมจั๋ง" },
+                    { "day": "DAY 2", "time": "18:00", "activity": "รับประทานอาหารเย็น" },
+                    { "day": "DAY 3", "time": "07:00", "activity": "อาหารเช้า" },
+                    { "day": "DAY 3", "time": "09:00", "activity": "ชมวิวเมืองจากตึกไทเป 101" },
+                    { "day": "DAY 3", "time": "12:00", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 3", "time": "14:00", "activity": "พักผ่อนตามอัธยาศัย หรือเดินช้อปปิ้ง" },
+                    { "day": "DAY 3", "time": "18:00", "activity": "รับประทานอาหารเย็น" },
+                    { "day": "DAY 4", "time": "07:00", "activity": "อาหารเช้า" },
+                    { "day": "DAY 4", "time": "09:00", "activity": "ออกเดินทางกลับ" },
+                    { "day": "DAY 4", "time": "14:00", "activity": "เดินทางถึงกรุงเทพฯ โดยสวัสดิภาพ" }
+                ],
+                "included": [
+                    "ตั๋วเครื่องบินไป-กลับ",
+                    "ค่ารถ",
+                    "ที่พัก",
+                    "อาหาร",
+                    "ไกด์",
+                    "ค่าเข้าชมสถานที่"
+                ],
+                "excluded": [
+                    "ค่าใช้จ่ายส่วนตัว",
+                    "ทิปไกด์และคนขับรถ"
+                ]
+            },
+            {
+                "id": 14,
+                "name": "แพ็คเกจทัวร์จีน - คุนหมิง & แชงกรีล่า",
+                "country": "จีน",
+                "code": "TTC2411537",
+                "duration": "5 วัน 4 คืน",
+                "oldPrice": "24,900 บาท",
+                "newPrice": "23,400 บาท",
+                "promotion": "จองก่อน 60 วัน ลด 1,500 บาท",
+                "description": "สัมผัสธรรมชาติและวัฒนธรรมอันงดงามของจีน เที่ยวชมสวนสาธารณะตงชวนที่มีวิวทุ่งนาหลากสี เยือนเมืองโบราณลี่เจียง เดินเล่นในเมืองเก่าที่ได้รับการขึ้นทะเบียนเป็นมรดกโลก พักค้างคืนที่แชงกรีล่า เมืองแห่งความฝัน และตื่นตาตื่นใจกับหุบเขาพระจันทร์สีน้ำเงินที่งดงามราวกับภาพวาด",
+                "image": "./images/15.png",
+                "schedule": [
+                    { "day": "DAY 1", "time": "08:00", "activity": "ออกเดินทางจากสนามบินสุวรรณภูมิไปคุนหมิง" },
+                    { "day": "DAY 1", "time": "12:00", "activity": "เดินทางถึงคุนหมิง รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 1", "time": "14:00", "activity": "เที่ยวชมสวนสาธารณะตงชวน" },
+                    { "day": "DAY 1", "time": "18:00", "activity": "รับประทานอาหารเย็นและเข้าที่พัก" },
+                    { "day": "DAY 2", "time": "07:00", "activity": "อาหารเช้า ณ โรงแรม" },
+                    { "day": "DAY 2", "time": "09:00", "activity": "เดินทางไปเมืองโบราณลี่เจียง" },
+                    { "day": "DAY 2", "time": "12:00", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 2", "time": "14:00", "activity": "เดินเที่ยวเมืองโบราณลี่เจียง" },
+                    { "day": "DAY 2", "time": "18:00", "activity": "รับประทานอาหารเย็น" },
+                    { "day": "DAY 3", "time": "07:00", "activity": "อาหารเช้า" },
+                    { "day": "DAY 3", "time": "09:00", "activity": "เดินทางสู่แชงกรีล่า" },
+                    { "day": "DAY 3", "time": "12:00", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 3", "time": "14:00", "activity": "เยี่ยมชมวัดซงจ้านหลิน" },
+                    { "day": "DAY 3", "time": "18:00", "activity": "รับประทานอาหารเย็น" },
+                    { "day": "DAY 4", "time": "07:00", "activity": "อาหารเช้า" },
+                    { "day": "DAY 4", "time": "09:00", "activity": "เที่ยวหุบเขาพระจันทร์สีน้ำเงิน" },
+                    { "day": "DAY 4", "time": "12:00", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 4", "time": "14:00", "activity": "พักผ่อนตามอัธยาศัย" },
+                    { "day": "DAY 4", "time": "18:00", "activity": "รับประทานอาหารเย็น" },
+                    { "day": "DAY 5", "time": "07:00", "activity": "อาหารเช้า" },
+                    { "day": "DAY 5", "time": "09:00", "activity": "เดินทางกลับคุนหมิงและบินกลับกรุงเทพฯ" },
+                    { "day": "DAY 5", "time": "18:00", "activity": "เดินทางถึงกรุงเทพฯ โดยสวัสดิภาพ" }
+                ],
+                "included": [
+                    "ตั๋วเครื่องบินไป-กลับ",
+                    "ค่ารถ",
+                    "ที่พัก",
+                    "อาหาร",
+                    "ไกด์",
+                    "ค่าเข้าชมสถานที่"
+                ],
+                "excluded": [
+                    "ค่าใช้จ่ายส่วนตัว",
+                    "ทิปไกด์และคนขับรถ"
+                ]
+            },
+            {
+                "id": 15,
+                "name": "แพ็คเกจทัวร์อินเดีย - พุทธคยา & พาราณสี",
+                "country": "อินเดีย",
+                "code": "TTC2411538",
+                "duration": "5 วัน 4 คืน",
+                "oldPrice": "26,900 บาท",
+                "newPrice": "24,900 บาท",
+                "promotion": "จองก่อน 60 วัน ลด 2,000 บาท",
+                "description": "เดินทางตามรอยพระพุทธศาสนา เยือนพุทธคยา สถานที่ตรัสรู้ของพระพุทธเจ้า ชมร่องรอยพระพุทธบาท และร่วมพิธีสวดมนต์ที่ วัดไทยพุทธคยา สัมผัสมนต์ขลังของ แม่น้ำคงคา ล่องเรือชมวิถีชีวิตของชาวอินเดียริมฝั่งแม่น้ำศักดิ์สิทธิ์",
+                "image": "./images/16.png",
+                "schedule": [
+                    { "day": "DAY 1", "time": "06:00", "activity": "ออกเดินทางจากสนามบินสุวรรณภูมิไปพุทธคยา" },
+                    { "day": "DAY 1", "time": "10:00", "activity": "เดินทางถึงพุทธคยา รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 1", "time": "13:00", "activity": "เยี่ยมชมมหาเจดีย์พุทธคยา" },
+                    { "day": "DAY 1", "time": "17:00", "activity": "ร่วมพิธีสวดมนต์ ณ วัดไทยพุทธคยา" },
+                    { "day": "DAY 1", "time": "19:00", "activity": "รับประทานอาหารเย็น" },
+                    { "day": "DAY 2", "time": "07:00", "activity": "อาหารเช้า ณ โรงแรม" },
+                    { "day": "DAY 2", "time": "09:00", "activity": "เดินทางไปชมร่องรอยพระพุทธบาท" },
+                    { "day": "DAY 2", "time": "12:00", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 3", "time": "16:00", "activity": "ล่องเรือชมพิธีอารตีริมฝั่งแม่น้ำคงคา" },
+                    { "day": "DAY 4", "time": "09:00", "activity": "เดินเที่ยวชมเมืองพาราณสี" },
+                    { "day": "DAY 5", "time": "07:00", "activity": "ออกเดินทางกลับกรุงเทพฯ" }
+                ],
+                "included": [
+                    "ตั๋วเครื่องบินไป-กลับ",
+                    "ค่ารถ",
+                    "ที่พัก",
+                    "อาหาร",
+                    "ไกด์",
+                    "ค่าเข้าชมสถานที่"
+                ],
+                "excluded": [
+                    "ค่าใช้จ่ายส่วนตัว",
+                    "ทิปไกด์และคนขับรถ"
+                ]
+            },
+            {
+                "id": 16,
+                "name": "แพ็คเกจทัวร์มัลดีฟส์ - พักรีสอร์ทกลางน้ำ",
+                "country": "มัลดีฟส์",
+                "code": "TTC2411539",
+                "duration": "4 วัน 3 คืน",
+                "oldPrice": "45,900 บาท",
+                "newPrice": "43,900 บาท",
+                "promotion": "จองก่อน 60 วัน ลด 2,000 บาท",
+                "description": "สัมผัสสวรรค์แห่งท้องทะเล พักรีสอร์ทกลางน้ำสุดหรู เพลิดเพลินกับวิวทะเลสีฟ้าคราม ดำน้ำชมปะการังแสนสวย และล่องเรือยอร์ชชมพระอาทิตย์ตกดินสุดโรแมนติก",
+                "image": "./images/17.png",
+                "schedule": [
+                    { "day": "DAY 1", "time": "07:00", "activity": "ออกเดินทางจากสนามบินสุวรรณภูมิไปมัลดีฟส์" },
+                    { "day": "DAY 1", "time": "10:30", "activity": "เดินทางถึงมัลดีฟส์ และเช็คอินรีสอร์ทกลางน้ำ" },
+                    { "day": "DAY 1", "time": "12:30", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 1", "time": "14:00", "activity": "พักผ่อนที่ชายหาด หรือสนุกกับกิจกรรมทางน้ำ" },
+                    { "day": "DAY 1", "time": "18:00", "activity": "รับประทานอาหารเย็นริมทะเล" },
+                    { "day": "DAY 2", "time": "07:00", "activity": "อาหารเช้า ณ รีสอร์ท" },
+                    { "day": "DAY 2", "time": "09:00", "activity": "ดำน้ำชมปะการังที่จุดดำน้ำที่ดีที่สุดของมัลดีฟส์" },
+                    { "day": "DAY 2", "time": "12:00", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 2", "time": "15:00", "activity": "พักผ่อนริมชายหาดหรือทำกิจกรรมพายเรือคายัค" },
+                    { "day": "DAY 2", "time": "18:00", "activity": "รับประทานอาหารเย็น" },
+                    { "day": "DAY 3", "time": "07:00", "activity": "อาหารเช้า" },
+                    { "day": "DAY 3", "time": "10:00", "activity": "ล่องเรือยอร์ชชมวิวทะเลมัลดีฟส์" },
+                    { "day": "DAY 3", "time": "12:00", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 3", "time": "14:00", "activity": "พักผ่อนตามอัธยาศัย หรือสนุกกับกีฬาทางน้ำ" },
+                    { "day": "DAY 3", "time": "18:00", "activity": "รับประทานอาหารเย็น" },
+                    { "day": "DAY 4", "time": "07:00", "activity": "อาหารเช้า" },
+                    { "day": "DAY 4", "time": "09:00", "activity": "ออกเดินทางกลับกรุงเทพฯ" },
+                    { "day": "DAY 4", "time": "14:00", "activity": "เดินทางถึงกรุงเทพฯ โดยสวัสดิภาพ" }
+                ],
+                "included": [
+                    "ตั๋วเครื่องบินไป-กลับ",
+                    "ที่พักรีสอร์ทกลางน้ำ",
+                    "อาหาร",
+                    "กิจกรรมดำน้ำ",
+                    "ล่องเรือยอร์ช",
+                    "ค่าเข้าชมสถานที่"
+                ],
+                "excluded": [
+                    "ค่าใช้จ่ายส่วนตัว",
+                    "ทิปไกด์และพนักงานรีสอร์ท"
+                ]
+            },
+            {
+                "id": 17,
+                "name": "แพ็คเกจทัวร์ตุรกี - คัปปาโดเกีย & ปามุคคาเล่",
+                "country": "ตุรกี",
+                "code": "TTC2411553",
+                "duration": "8 วัน 7 คืน",
+                "oldPrice": "69,900 บาท",
+                "newPrice": "66,900 บาท",
+                "promotion": "จองก่อน 90 วัน ลด 3,000 บาท",
+                "description": "เดินทางสู่ตุรกี ดินแดนแห่งอารยธรรม เยือน คัปปาโดเกีย ดินแดนหินรูปทรงแปลกตา ล่องบอลลูนชมวิวเหนือเมืองเก่า เที่ยว ปราสาทปุยฝ้ายปามุคคาเล่ แช่น้ำแร่ธรรมชาติ และเยือน มัสยิดสีฟ้า หนึ่งในแลนด์มาร์คของอิสตันบูล",
+                "image": "./images/18.png",
+                "schedule": [
+                    { "day": "DAY 1", "time": "21:00", "activity": "ออกเดินทางจากสนามบินสุวรรณภูมิ ไปตุรกี" },
+                    { "day": "DAY 2", "time": "05:00", "activity": "เดินทางถึงอิสตันบูล" },
+                    { "day": "DAY 2", "time": "09:00", "activity": "เที่ยวชมมัสยิดสีฟ้า และตลาดแกรนด์บาซาร์" },
+                    { "day": "DAY 2", "time": "12:00", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 2", "time": "14:00", "activity": "เยี่ยมชมพระราชวังโดลมาบาห์เช่" },
+                    { "day": "DAY 2", "time": "18:00", "activity": "รับประทานอาหารเย็น" },
+                    { "day": "DAY 3", "time": "07:00", "activity": "อาหารเช้า" },
+                    { "day": "DAY 3", "time": "09:00", "activity": "ออกเดินทางสู่คัปปาโดเกีย" },
+                    { "day": "DAY 3", "time": "12:00", "activity": "รับประทานอาหารกลางวันระหว่างทาง" },
+                    { "day": "DAY 3", "time": "16:00", "activity": "เที่ยวชมเมืองใต้ดินโบราณ" },
+                    { "day": "DAY 3", "time": "19:00", "activity": "รับประทานอาหารเย็น" },
+                    { "day": "DAY 4", "time": "05:00", "activity": "ขึ้นบอลลูนชมวิวเหนือเมืองคัปปาโดเกีย" },
+                    { "day": "DAY 4", "time": "08:00", "activity": "อาหารเช้า" },
+                    { "day": "DAY 4", "time": "10:00", "activity": "เยี่ยมชมพิพิธภัณฑ์กลางแจ้งเกอเรเม่" },
+                    { "day": "DAY 4", "time": "12:00", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 4", "time": "14:00", "activity": "เที่ยวหุบเขานกพิราบ" },
+                    { "day": "DAY 4", "time": "18:00", "activity": "รับประทานอาหารเย็น" },
+                    { "day": "DAY 5", "time": "07:00", "activity": "อาหารเช้า" },
+                    { "day": "DAY 5", "time": "09:00", "activity": "เดินทางสู่ปามุคคาเล่" },
+                    { "day": "DAY 5", "time": "12:00", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 5", "time": "15:00", "activity": "เที่ยวชมปราสาทปุยฝ้ายและสระน้ำแร่โบราณ" },
+                    { "day": "DAY 5", "time": "18:00", "activity": "รับประทานอาหารเย็น" },
+                    { "day": "DAY 6", "time": "07:00", "activity": "อาหารเช้า" },
+                    { "day": "DAY 6", "time": "09:00", "activity": "ออกเดินทางกลับอิสตันบูล" },
+                    { "day": "DAY 6", "time": "12:00", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 6", "time": "15:00", "activity": "เที่ยวชมย่านเมืองเก่า" },
+                    { "day": "DAY 6", "time": "18:00", "activity": "รับประทานอาหารเย็น" },
+                    { "day": "DAY 7", "time": "07:00", "activity": "อาหารเช้า" },
+                    { "day": "DAY 7", "time": "09:00", "activity": "ล่องเรือช่องแคบบอสฟอรัส" },
+                    { "day": "DAY 7", "time": "12:00", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 7", "time": "14:00", "activity": "ช้อปปิ้งที่ตลาดเครื่องเทศ" },
+                    { "day": "DAY 7", "time": "18:00", "activity": "รับประทานอาหารเย็น" },
+                    { "day": "DAY 8", "time": "07:00", "activity": "อาหารเช้า" },
+                    { "day": "DAY 8", "time": "09:00", "activity": "ออกเดินทางกลับกรุงเทพฯ" },
+                    { "day": "DAY 8", "time": "21:00", "activity": "เดินทางถึงกรุงเทพฯ โดยสวัสดิภาพ" }
+                ],
+                "included": [
+                    "ตั๋วเครื่องบินไป-กลับ",
+                    "ค่ารถ",
+                    "ที่พัก",
+                    "อาหาร",
+                    "ขี่บอลลูน",
+                    "ค่าเข้าชมสถานที่"
+                ],
+                "excluded": [
+                    "ค่าใช้จ่ายส่วนตัว",
+                    "ทิปไกด์และคนขับรถ"
+                ]
+            },
+            {
+                "id": 18,
+                "name": "แพ็คเกจทัวร์ฝรั่งเศส - ปารีส & พระราชวังแวร์ซายส์",
+                "country": "ฝรั่งเศส",
+                "code": "TTC2411555",
+                "duration": "6 วัน 5 คืน",
+                "oldPrice": "75,900 บาท",
+                "newPrice": "72,900 บาท",
+                "promotion": "จองก่อน 90 วัน ลด 3,000 บาท",
+                "description": "ดื่มด่ำกับมนต์เสน่ห์แห่งปารีส ชมหอไอเฟล แลนด์มาร์คสำคัญของฝรั่งเศส เที่ยวชมความอลังการของ พระราชวังแวร์ซายส์ เยือน พิพิธภัณฑ์ลูฟวร์ ที่เก็บรักษาผลงานศิลปะระดับโลก และเดินช้อปปิ้งบนถนน ช็องเซลีเซ่ ถนนสายแฟชั่นสุดหรู",
+                "image": "./images/19.png",
+                "schedule": [
+                    { "day": "DAY 1", "time": "22:00", "activity": "ออกเดินทางจากสนามบินสุวรรณภูมิ ไปปารีส" },
+                    { "day": "DAY 2", "time": "07:00", "activity": "เดินทางถึงปารีส รับประทานอาหารเช้า" },
+                    { "day": "DAY 2", "time": "09:00", "activity": "เยี่ยมชมหอไอเฟลและล่องเรือแม่น้ำแซน" },
+                    { "day": "DAY 2", "time": "12:00", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 2", "time": "14:00", "activity": "ชมพิพิธภัณฑ์ลูฟวร์" },
+                    { "day": "DAY 2", "time": "18:00", "activity": "รับประทานอาหารเย็น" },
+                    { "day": "DAY 3", "time": "07:00", "activity": "อาหารเช้า" },
+                    { "day": "DAY 3", "time": "09:00", "activity": "เยี่ยมชมพระราชวังแวร์ซายส์" },
+                    { "day": "DAY 3", "time": "12:00", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 3", "time": "14:00", "activity": "เที่ยวชมสวนของพระราชวัง" },
+                    { "day": "DAY 3", "time": "18:00", "activity": "รับประทานอาหารเย็น" },
+                    { "day": "DAY 4", "time": "07:00", "activity": "อาหารเช้า" },
+                    { "day": "DAY 4", "time": "09:00", "activity": "เที่ยวถนนช็องเซลีเซ่ และช้อปปิ้ง" },
+                    { "day": "DAY 4", "time": "12:00", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 4", "time": "15:00", "activity": "พักผ่อนตามอัธยาศัย" },
+                    { "day": "DAY 4", "time": "18:00", "activity": "รับประทานอาหารเย็น" },
+                    { "day": "DAY 5", "time": "07:00", "activity": "อาหารเช้า" },
+                    { "day": "DAY 5", "time": "09:00", "activity": "เที่ยวชมมหาวิหารนอเทรอดามและเดินเล่นริมแม่น้ำแซน" },
+                    { "day": "DAY 5", "time": "12:00", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 5", "time": "14:00", "activity": "ออกเดินทางกลับกรุงเทพฯ" },
+                    { "day": "DAY 6", "time": "07:00", "activity": "เดินทางถึงกรุงเทพฯ โดยสวัสดิภาพ" }
+                ],
+                "included": [
+                    "ตั๋วเครื่องบินไป-กลับ",
+                    "ที่พัก",
+                    "อาหาร",
+                    "ค่ารถรับส่ง",
+                    "ค่าเข้าชมสถานที่"
+                ],
+                "excluded": [
+                    "ค่าใช้จ่ายส่วนตัว",
+                    "ทิปไกด์และคนขับรถ"
+                ]
+            }
+            , {
+                "id": 19,
+                "name": "แพ็คเกจทัวร์ออสเตรเลีย - ซิดนีย์ & บลูเมาเท่นส์",
+                "country": "ออสเตรเลีย",
+                "code": "TTC2411556",
+                "duration": "5 วัน 4 คืน",
+                "oldPrice": "69,900 บาท",
+                "newPrice": "67,400 บาท",
+                "promotion": "จองก่อน 90 วัน ลด 2,500 บาท",
+                "description": "สัมผัสมนต์เสน่ห์ของออสเตรเลีย เยี่ยมชมแลนด์มาร์คชื่อดัง ซิดนีย์โอเปร่าเฮ้าส์ และ สะพานฮาร์เบอร์บริดจ์ ตะลุยธรรมชาติสุดอลังการที่ อุทยานบลูเมาเท่นส์ พร้อมพักผ่อนที่ หาดบอนได ชายหาดสุดฮิปของซิดนีย์",
+                "image": "./images/20.png",
+                "schedule": [
+                    { "day": "DAY 1", "time": "22:00", "activity": "ออกเดินทางจากสนามบินสุวรรณภูมิไปซิดนีย์" },
+                    { "day": "DAY 2", "time": "10:00", "activity": "เดินทางถึงซิดนีย์ รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 2", "time": "13:00", "activity": "เยี่ยมชมซิดนีย์โอเปร่าเฮ้าส์ และสะพานฮาร์เบอร์บริดจ์" },
+                    { "day": "DAY 2", "time": "17:00", "activity": "เดินเล่นที่ท่าเรือดาร์ลิ่งฮาร์เบอร์" },
+                    { "day": "DAY 2", "time": "19:00", "activity": "รับประทานอาหารเย็น" },
+                    { "day": "DAY 3", "time": "07:00", "activity": "อาหารเช้า ณ โรงแรม" },
+                    { "day": "DAY 3", "time": "09:00", "activity": "ออกเดินทางสู่บลูเมาเท่นส์" },
+                    { "day": "DAY 3", "time": "12:00", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 3", "time": "14:00", "activity": "เที่ยวชมจุดชมวิวสามพี่น้องและอุทยานบลูเมาเท่นส์" },
+                    { "day": "DAY 3", "time": "18:00", "activity": "รับประทานอาหารเย็น" },
+                    { "day": "DAY 4", "time": "07:00", "activity": "อาหารเช้า" },
+                    { "day": "DAY 4", "time": "09:00", "activity": "เดินทางสู่หาดบอนได เล่นน้ำและพักผ่อน" },
+                    { "day": "DAY 4", "time": "12:00", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 4", "time": "15:00", "activity": "เที่ยวชมย่านช้อปปิ้งใจกลางเมืองซิดนีย์" },
+                    { "day": "DAY 4", "time": "18:00", "activity": "รับประทานอาหารเย็น" },
+                    { "day": "DAY 5", "time": "07:00", "activity": "อาหารเช้า" },
+                    { "day": "DAY 5", "time": "09:00", "activity": "ออกเดินทางกลับกรุงเทพฯ" },
+                    { "day": "DAY 5", "time": "17:00", "activity": "เดินทางถึงกรุงเทพฯ โดยสวัสดิภาพ" }
+                ],
+                "included": [
+                    "ตั๋วเครื่องบินไป-กลับ",
+                    "ที่พัก",
+                    "อาหาร",
+                    "ค่ารถรับส่ง",
+                    "ค่าเข้าชมสถานที่"
+                ],
+                "excluded": [
+                    "ค่าใช้จ่ายส่วนตัว",
+                    "ทิปไกด์และคนขับรถ"
+                ]
+            }
+            ,
+            {
+                "id": 20,
+                "name": "แพ็คเกจทัวร์นิวซีแลนด์ - เกาะเหนือ & โรโตรัว",
+                "country": "นิวซีแลนด์",
+                "code": "TTC2411554",
+                "duration": "7 วัน 6 คืน",
+                "oldPrice": "85,900 บาท",
+                "newPrice": "81,900 บาท",
+                "promotion": "จองก่อน 90 วัน ลด 4,000 บาท",
+                "description": "เดินทางสู่ เกาะเหนือของนิวซีแลนด์ ดินแดนแห่งธรรมชาติและวัฒนธรรม เยี่ยมชมเมือง โอ๊คแลนด์ เมืองที่มีท่าเรือสวยงามที่สุด แวะชมความมหัศจรรย์ของ ถ้ำหนอนเรืองแสงไวโตโม่ และสัมผัสบ่อน้ำพุร้อนธรรมชาติที่ โรโตรัว",
+                "image": "./images/21.png",
+                "schedule": [
+                    { "day": "DAY 1", "time": "22:00", "activity": "ออกเดินทางจากสนามบินสุวรรณภูมิไปโอ๊คแลนด์" },
+                    { "day": "DAY 2", "time": "10:00", "activity": "เดินทางถึงโอ๊คแลนด์ รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 2", "time": "13:00", "activity": "เที่ยวชมแลนด์มาร์คสำคัญของโอ๊คแลนด์" },
+                    { "day": "DAY 2", "time": "17:00", "activity": "รับประทานอาหารเย็น" },
+                    { "day": "DAY 3", "time": "07:00", "activity": "อาหารเช้า ณ โรงแรม" },
+                    { "day": "DAY 3", "time": "09:00", "activity": "เดินทางสู่ถ้ำหนอนเรืองแสงไวโตโม่" },
+                    { "day": "DAY 3", "time": "12:00", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 3", "time": "14:00", "activity": "ชมความมหัศจรรย์ของหนอนเรืองแสง" },
+                    { "day": "DAY 3", "time": "18:00", "activity": "รับประทานอาหารเย็น" },
+                    { "day": "DAY 4", "time": "07:00", "activity": "อาหารเช้า" },
+                    { "day": "DAY 4", "time": "09:00", "activity": "ออกเดินทางสู่โรโตรัว" },
+                    { "day": "DAY 4", "time": "12:00", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 4", "time": "14:00", "activity": "แช่น้ำแร่ที่บ่อน้ำพุร้อนธรรมชาติ" },
+                    { "day": "DAY 4", "time": "18:00", "activity": "รับประทานอาหารเย็น" },
+                    { "day": "DAY 5", "time": "07:00", "activity": "อาหารเช้า" },
+                    { "day": "DAY 5", "time": "09:00", "activity": "เที่ยวชมหมู่บ้านเมารีและเรียนรู้วัฒนธรรมพื้นเมือง" },
+                    { "day": "DAY 5", "time": "12:00", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 5", "time": "14:00", "activity": "พักผ่อนตามอัธยาศัย" },
+                    { "day": "DAY 5", "time": "18:00", "activity": "รับประทานอาหารเย็น" },
+                    { "day": "DAY 6", "time": "07:00", "activity": "อาหารเช้า" },
+                    { "day": "DAY 6", "time": "09:00", "activity": "ออกเดินทางกลับโอ๊คแลนด์" },
+                    { "day": "DAY 6", "time": "12:00", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 6", "time": "15:00", "activity": "ช้อปปิ้งย่านใจกลางเมือง" },
+                    { "day": "DAY 6", "time": "18:00", "activity": "รับประทานอาหารเย็น" },
+                    { "day": "DAY 7", "time": "07:00", "activity": "อาหารเช้า" },
+                    { "day": "DAY 7", "time": "09:00", "activity": "ออกเดินทางกลับกรุงเทพฯ" },
+                    { "day": "DAY 7", "time": "20:00", "activity": "เดินทางถึงกรุงเทพฯ โดยสวัสดิภาพ" }
+                ],
+                "included": [
+                    "ตั๋วเครื่องบินไป-กลับ",
+                    "ที่พัก",
+                    "อาหาร",
+                    "ค่ารถรับส่ง",
+                    "ค่าเข้าชมสถานที่"
+                ],
+                "excluded": [
+                    "ค่าใช้จ่ายส่วนตัว",
+                    "ทิปไกด์และคนขับรถ"
+                ]
+            }
+            , {
+                "id": 21,
+                "name": "แพ็คเกจทัวร์กระบี่ - ทะเลแหวกสุดฟิน",
+                "country": "ไทย",
+                "code": "TTC2411544",
+                "duration": "3 วัน 2 คืน",
+                "oldPrice": "6,500 บาท",
+                "newPrice": "6,000 บาท",
+                "promotion": "จองก่อน 30 วัน ลด 500 บาท",
+                "description": "สัมผัสความงามของ ทะเลแหวก ปรากฏการณ์ธรรมชาติสุดมหัศจรรย์ เที่ยว เกาะห้อง กับน้ำทะเลสีเขียวมรกต เดินเล่นบน หาดไร่เลย์ และเยี่ยมชม ถ้ำพระนาง ที่มีตำนานเก่าแก่",
+                "image": "./images/1.png",
+                "schedule": [
+                    { "day": "DAY 1", "time": "07:00", "activity": "ออกเดินทางจากสนามบินสุวรรณภูมิไปกระบี่" },
+                    { "day": "DAY 1", "time": "10:00", "activity": "เดินทางถึงกระบี่ รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 1", "time": "12:00", "activity": "ล่องเรือไปเที่ยวเกาะห้อง" },
+                    { "day": "DAY 1", "time": "16:00", "activity": "เล่นน้ำและพักผ่อนที่หาดไร่เลย์" },
+                    { "day": "DAY 1", "time": "18:00", "activity": "รับประทานอาหารเย็น และเข้าที่พัก" },
+                    { "day": "DAY 2", "time": "07:00", "activity": "อาหารเช้า ณ รีสอร์ท" },
+                    { "day": "DAY 2", "time": "09:00", "activity": "ล่องเรือไปชมทะเลแหวก และเล่นน้ำดำน้ำดูปะการัง" },
+                    { "day": "DAY 2", "time": "12:00", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 2", "time": "14:00", "activity": "เที่ยวชมถ้ำพระนาง" },
+                    { "day": "DAY 2", "time": "18:00", "activity": "รับประทานอาหารเย็น และพักผ่อนตามอัธยาศัย" },
+                    { "day": "DAY 3", "time": "07:00", "activity": "อาหารเช้า" },
+                    { "day": "DAY 3", "time": "09:00", "activity": "ออกเดินทางกลับกรุงเทพฯ" },
+                    { "day": "DAY 3", "time": "12:00", "activity": "เดินทางถึงกรุงเทพฯ โดยสวัสดิภาพ" }
+                ],
+                "included": [
+                    "ตั๋วเครื่องบินไป-กลับ",
+                    "ที่พัก",
+                    "อาหาร",
+                    "ค่ารถรับส่ง",
+                    "ค่าเข้าชมสถานที่",
+                    "ล่องเรือ"
+                ],
+                "excluded": [
+                    "ค่าใช้จ่ายส่วนตัว",
+                    "ทิปไกด์และคนขับเรือ"
+                ]
+            },
+            {
+                "id": 22,
+                "name": "แพ็คเกจทัวร์เชียงใหม่ - ดอยอินทนนท์ & แม่กำปอง",
+                "country": "ไทย",
+                "code": "TTC2411545",
+                "duration": "3 วัน 2 คืน",
+                "oldPrice": "5,900 บาท",
+                "newPrice": "5,400 บาท",
+                "promotion": "จองก่อน 30 วัน ลด 500 บาท",
+                "description": "เดินทางสัมผัสอากาศเย็นสบายบน ดอยอินทนนท์ จุดสูงสุดของประเทศไทย เยี่ยมชมหมู่บ้านน่ารัก แม่กำปอง ดื่มด่ำบรรยากาศธรรมชาติ เที่ยวชม วัดพระธาตุดอยสุเทพ และเดินเล่น ถนนคนเดินท่าแพ ชมวิถีชีวิตชาวเชียงใหม่",
+                "image": "./images/22.png",
+                "schedule": [
+                    { "day": "DAY 1", "time": "07:00", "activity": "ออกเดินทางจากสนามบินสุวรรณภูมิไปเชียงใหม่" },
+                    { "day": "DAY 1", "time": "10:00", "activity": "เดินทางถึงเชียงใหม่ รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 1", "time": "12:00", "activity": "เที่ยวชมวัดพระธาตุดอยสุเทพ" },
+                    { "day": "DAY 1", "time": "16:00", "activity": "เดินเล่นถนนคนเดินท่าแพ" },
+                    { "day": "DAY 1", "time": "18:00", "activity": "รับประทานอาหารเย็น และเข้าที่พัก" },
+                    { "day": "DAY 2", "time": "07:00", "activity": "อาหารเช้า ณ โรงแรม" },
+                    { "day": "DAY 2", "time": "09:00", "activity": "ออกเดินทางสู่ดอยอินทนนท์" },
+                    { "day": "DAY 2", "time": "12:00", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 2", "time": "14:00", "activity": "เยี่ยมชมจุดสูงสุดของประเทศไทย และน้ำตกวชิรธาร" },
+                    { "day": "DAY 2", "time": "18:00", "activity": "รับประทานอาหารเย็น และพักผ่อนตามอัธยาศัย" },
+                    { "day": "DAY 3", "time": "07:00", "activity": "อาหารเช้า" },
+                    { "day": "DAY 3", "time": "09:00", "activity": "เที่ยวชมหมู่บ้านแม่กำปอง และสัมผัสวิถีชีวิตชาวบ้าน" },
+                    { "day": "DAY 3", "time": "12:00", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 3", "time": "14:00", "activity": "ออกเดินทางกลับกรุงเทพฯ" },
+                    { "day": "DAY 3", "time": "17:00", "activity": "เดินทางถึงกรุงเทพฯ โดยสวัสดิภาพ" }
+                ],
+                "included": [
+                    "ตั๋วเครื่องบินไป-กลับ",
+                    "ที่พัก",
+                    "อาหาร",
+                    "ค่ารถรับส่ง",
+                    "ค่าเข้าชมสถานที่"
+                ],
+                "excluded": [
+                    "ค่าใช้จ่ายส่วนตัว",
+                    "ทิปไกด์และคนขับรถ"
+                ]
+            },
+            {
+                "id": 23,
+                "name": "แพ็คเกจทัวร์พัทยา - เกาะล้านสุดคุ้ม",
+                "country": "ไทย",
+                "code": "TTC2411546",
+                "duration": "2 วัน 1 คืน",
+                "oldPrice": "3,900 บาท",
+                "newPrice": "3,600 บาท",
+                "promotion": "จองก่อน 15 วัน ลด 300 บาท",
+                "description": "พักผ่อนใกล้กรุงเทพฯ กับทริป พัทยา - เกาะล้าน เล่นน้ำทะเลใสที่ หาดตาแหวน เที่ยวชม ตลาดน้ำ 4 ภาค และชมวิวเมืองพัทยาที่ เขาพระตำหนัก เหมาะสำหรับวันหยุดสั้น ๆ",
+                "image": "./images/23.png",
+                "schedule": [
+                    { "day": "DAY 1", "time": "07:00", "activity": "ออกเดินทางจากกรุงเทพฯ โดยรถตู้ปรับอากาศ" },
+                    { "day": "DAY 1", "time": "10:00", "activity": "เดินทางถึงพัทยา ขึ้นเรือไปเกาะล้าน" },
+                    { "day": "DAY 1", "time": "11:00", "activity": "ถึงหาดตาแหวน เล่นน้ำและพักผ่อน" },
+                    { "day": "DAY 1", "time": "12:30", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 1", "time": "15:00", "activity": "กลับเข้าฝั่ง เที่ยวตลาดน้ำ 4 ภาค" },
+                    { "day": "DAY 1", "time": "18:00", "activity": "รับประทานอาหารเย็น และเข้าที่พัก" },
+                    { "day": "DAY 2", "time": "07:00", "activity": "อาหารเช้า ณ โรงแรม" },
+                    { "day": "DAY 2", "time": "09:00", "activity": "เที่ยวชมวิวพัทยาบนเขาพระตำหนัก" },
+                    { "day": "DAY 2", "time": "11:00", "activity": "พักผ่อนและเดินเล่นชายหาด" },
+                    { "day": "DAY 2", "time": "12:00", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 2", "time": "14:00", "activity": "ออกเดินทางกลับกรุงเทพฯ" },
+                    { "day": "DAY 2", "time": "17:00", "activity": "เดินทางถึงกรุงเทพฯ โดยสวัสดิภาพ" }
+                ],
+                "included": [
+                    "ค่ารถไป-กลับ",
+                    "ที่พัก",
+                    "อาหาร",
+                    "ค่าเข้าชมสถานที่",
+                    "ค่าข้ามเรือไปเกาะล้าน"
+                ],
+                "excluded": [
+                    "ค่าใช้จ่ายส่วนตัว",
+                    "ทิปไกด์และคนขับรถ"
+                ]
+            },
+            {
+                "id": 24,
+                "name": "แพ็คเกจทัวร์ภูเก็ต - เกาะพีพี & เกาะไข่",
+                "country": "ไทย",
+                "code": "TTC2411547",
+                "duration": "3 วัน 2 คืน",
+                "oldPrice": "7,500 บาท",
+                "newPrice": "6,800 บาท",
+                "promotion": "จองก่อน 30 วัน ลด 700 บาท",
+                "description": "ทริปสุดคุ้มกับการเที่ยวทะเลใต้ เที่ยว เกาะพีพี น้ำใส หาดทรายขาว สนุกกับกิจกรรมดำน้ำที่ เกาะไข่ ชมบรรยากาศเมืองภูเก็ตที่ หาดป่าตอง และขึ้นจุดชมวิว เขารัง มองเห็นวิวทะเลแบบพาโนรามา",
+                "image": "./images/24.png",
+                "schedule": [
+                    { "day": "DAY 1", "time": "07:00", "activity": "ออกเดินทางจากสนามบินสุวรรณภูมิไปภูเก็ต" },
+                    { "day": "DAY 1", "time": "10:00", "activity": "เดินทางถึงภูเก็ต รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 1", "time": "12:00", "activity": "เที่ยวชมย่านเมืองเก่าภูเก็ต" },
+                    { "day": "DAY 1", "time": "15:00", "activity": "เดินเล่นและพักผ่อนที่หาดป่าตอง" },
+                    { "day": "DAY 1", "time": "18:00", "activity": "รับประทานอาหารเย็น และเข้าที่พัก" },
+                    { "day": "DAY 2", "time": "07:00", "activity": "อาหารเช้า ณ โรงแรม" },
+                    { "day": "DAY 2", "time": "09:00", "activity": "ออกเดินทางสู่เกาะพีพี" },
+                    { "day": "DAY 2", "time": "12:00", "activity": "รับประทานอาหารกลางวันบนเกาะ" },
+                    { "day": "DAY 2", "time": "14:00", "activity": "ดำน้ำดูปะการังที่เกาะไข่" },
+                    { "day": "DAY 2", "time": "18:00", "activity": "กลับเข้าฝั่ง และรับประทานอาหารเย็น" },
+                    { "day": "DAY 3", "time": "07:00", "activity": "อาหารเช้า" },
+                    { "day": "DAY 3", "time": "09:00", "activity": "เที่ยวชมจุดชมวิวเขารัง" },
+                    { "day": "DAY 3", "time": "11:00", "activity": "พักผ่อนและเดินเล่นที่ตลาดของฝากภูเก็ต" },
+                    { "day": "DAY 3", "time": "12:00", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 3", "time": "14:00", "activity": "ออกเดินทางกลับกรุงเทพฯ" },
+                    { "day": "DAY 3", "time": "17:00", "activity": "เดินทางถึงกรุงเทพฯ โดยสวัสดิภาพ" }
+                ],
+                "included": [
+                    "ตั๋วเครื่องบินไป-กลับ",
+                    "ที่พัก",
+                    "อาหาร",
+                    "ค่ารถรับส่ง",
+                    "ค่าเข้าชมสถานที่",
+                    "ล่องเรือไปเกาะพีพีและเกาะไข่"
+                ],
+                "excluded": [
+                    "ค่าใช้จ่ายส่วนตัว",
+                    "ทิปไกด์และคนขับเรือ"
+                ]
+            },
+            {
+                "id": 25,
+                "name": "แพ็คเกจทัวร์เวียดนาม - ดานัง ฮอยอัน บาน่าฮิลล์",
+                "country": "เวียดนาม",
+                "code": "TTC2411548",
+                "duration": "4 วัน 3 คืน",
+                "oldPrice": "12,900 บาท",
+                "newPrice": "11,900 บาท",
+                "promotion": "จองก่อน 45 วัน ลด 1,000 บาท",
+                "description": "เที่ยว เวียดนามกลาง สัมผัสเสน่ห์เมืองโบราณ ฮอยอัน ชม สะพานมือทอง แลนด์มาร์คที่โด่งดังระดับโลก เพลิดเพลินกับบรรยากาศของ บาน่าฮิลล์ และพักผ่อนริมทะเลที่ หาดมีเคว",
+                "image": "./images/25.png",
+                "schedule": [
+                    { "day": "DAY 1", "time": "07:00", "activity": "ออกเดินทางจากสนามบินสุวรรณภูมิไปดานัง" },
+                    { "day": "DAY 1", "time": "10:00", "activity": "เดินทางถึงดานัง รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 1", "time": "12:00", "activity": "เที่ยวชมเมืองเก่าฮอยอัน" },
+                    { "day": "DAY 1", "time": "15:00", "activity": "ล่องเรือแม่น้ำทูโบน" },
+                    { "day": "DAY 1", "time": "18:00", "activity": "รับประทานอาหารเย็น และเข้าที่พัก" },
+                    { "day": "DAY 2", "time": "07:00", "activity": "อาหารเช้า ณ โรงแรม" },
+                    { "day": "DAY 2", "time": "09:00", "activity": "เดินทางสู่บาน่าฮิลล์ ขึ้นกระเช้าลอยฟ้าที่ยาวที่สุดในโลก" },
+                    { "day": "DAY 2", "time": "12:00", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 2", "time": "14:00", "activity": "เที่ยวสะพานมือทอง และสวนสนุกแฟนตาซีพาร์ค" },
+                    { "day": "DAY 2", "time": "18:00", "activity": "รับประทานอาหารเย็น และพักผ่อนตามอัธยาศัย" },
+                    { "day": "DAY 3", "time": "07:00", "activity": "อาหารเช้า" },
+                    { "day": "DAY 3", "time": "09:00", "activity": "พักผ่อนที่หาดมีเคว เล่นน้ำทะเล" },
+                    { "day": "DAY 3", "time": "12:00", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 3", "time": "14:00", "activity": "เดินเล่นที่ตลาดฮาน" },
+                    { "day": "DAY 3", "time": "18:00", "activity": "รับประทานอาหารเย็น" },
+                    { "day": "DAY 4", "time": "07:00", "activity": "อาหารเช้า" },
+                    { "day": "DAY 4", "time": "09:00", "activity": "ออกเดินทางกลับกรุงเทพฯ" },
+                    { "day": "DAY 4", "time": "14:00", "activity": "เดินทางถึงกรุงเทพฯ โดยสวัสดิภาพ" }
+                ],
+                "included": [
+                    "ตั๋วเครื่องบินไป-กลับ",
+                    "ที่พัก",
+                    "อาหาร",
+                    "ค่ารถรับส่ง",
+                    "ค่าเข้าชมสถานที่"
+                ],
+                "excluded": [
+                    "ค่าใช้จ่ายส่วนตัว",
+                    "ทิปไกด์และคนขับรถ"
+                ]
+            },
+            {
+                "id": 26,
+                "name": "แพ็คเกจทัวร์สิงคโปร์ - ยูนิเวอร์แซล & การ์เด้นบายเดอะเบย์",
+                "country": "สิงคโปร์",
+                "code": "TTC2411549",
+                "duration": "3 วัน 2 คืน",
+                "oldPrice": "17,900 บาท",
+                "newPrice": "16,700 บาท",
+                "promotion": "จองก่อน 30 วัน ลด 1,200 บาท",
+                "description": "ทริปสุดคุ้ม เที่ยวครบทุกไฮไลต์ของ สิงคโปร์ สนุกกับเครื่องเล่นระดับโลกที่ ยูนิเวอร์แซลสตูดิโอ ชมสวนพฤกษศาสตร์แห่งอนาคตที่ การ์เด้นบายเดอะเบย์ ถ่ายรูปกับ เมอร์ไลออนพาร์ค และชมวิวเมืองจาก มารีน่าเบย์แซนด์",
+                "image": "./images/26.png",
+                "schedule": [
+                    { "day": "DAY 1", "time": "07:00", "activity": "ออกเดินทางจากสนามบินสุวรรณภูมิไปสิงคโปร์" },
+                    { "day": "DAY 1", "time": "10:00", "activity": "เดินทางถึงสิงคโปร์ รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 1", "time": "12:00", "activity": "เยี่ยมชมมารีน่าเบย์แซนด์" },
+                    { "day": "DAY 1", "time": "15:00", "activity": "ช้อปปิ้งที่ถนนออร์ชาร์ด" },
+                    { "day": "DAY 1", "time": "18:00", "activity": "รับประทานอาหารเย็น และเข้าที่พัก" },
+                    { "day": "DAY 2", "time": "07:00", "activity": "อาหารเช้า ณ โรงแรม" },
+                    { "day": "DAY 2", "time": "09:00", "activity": "เที่ยวสนุกที่ยูนิเวอร์แซลสตูดิโอสิงคโปร์เต็มวัน" },
+                    { "day": "DAY 2", "time": "12:00", "activity": "รับประทานอาหารกลางวันภายในสวนสนุก" },
+                    { "day": "DAY 2", "time": "18:00", "activity": "กลับเข้าที่พัก และรับประทานอาหารเย็น" },
+                    { "day": "DAY 3", "time": "07:00", "activity": "อาหารเช้า" },
+                    { "day": "DAY 3", "time": "09:00", "activity": "เดินชมการ์เด้นบายเดอะเบย์" },
+                    { "day": "DAY 3", "time": "11:00", "activity": "ถ่ายรูปที่เมอร์ไลออนพาร์ค" },
+                    { "day": "DAY 3", "time": "12:00", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 3", "time": "14:00", "activity": "ออกเดินทางกลับกรุงเทพฯ" },
+                    { "day": "DAY 3", "time": "17:00", "activity": "เดินทางถึงกรุงเทพฯ โดยสวัสดิภาพ" }
+                ],
+                "included": [
+                    "ตั๋วเครื่องบินไป-กลับ",
+                    "ที่พัก",
+                    "อาหาร",
+                    "ค่ารถรับส่ง",
+                    "ค่าเข้าชมสถานที่"
+                ],
+                "excluded": [
+                    "ค่าใช้จ่ายส่วนตัว",
+                    "ทิปไกด์และคนขับรถ"
+                ]
+            },
+            {
+                "id": 27,
+                "name": "แพ็คเกจทัวร์ญี่ปุ่น - โตเกียว ฟูจิ ช้อปปิ้งชินจูกุ",
+                "country": "ญี่ปุ่น",
+                "code": "TTC2411550",
+                "duration": "5 วัน 4 คืน",
+                "oldPrice": "45,900 บาท",
+                "newPrice": "43,900 บาท",
+                "promotion": "จองก่อน 60 วัน ลด 2,000 บาท",
+                "description": "สัมผัสบรรยากาศญี่ปุ่นที่แสนโรแมนติก เที่ยว ภูเขาไฟฟูจิ สัญลักษณ์ของประเทศญี่ปุ่น เยี่ยมชมวัดเก่าแก่ อาซากุสะ เดินเล่นริม ทะเลสาบคาวากุจิโกะ และช้อปปิ้งจุใจที่ ย่านชินจูกุ",
+                "image": "./images/27.png",
+                "schedule": [
+                    { "day": "DAY 1", "time": "22:00", "activity": "ออกเดินทางจากสนามบินสุวรรณภูมิไปโตเกียว" },
+                    { "day": "DAY 2", "time": "07:00", "activity": "เดินทางถึงสนามบินนาริตะ รับประทานอาหารเช้า" },
+                    { "day": "DAY 2", "time": "09:00", "activity": "เที่ยววัดอาซากุสะ และถ่ายรูปกับโคมแดงคามินาริมง" },
+                    { "day": "DAY 2", "time": "12:00", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 2", "time": "14:00", "activity": "เที่ยวชมย่านชิบูย่า และห้าแยกชิบูย่า" },
+                    { "day": "DAY 2", "time": "18:00", "activity": "รับประทานอาหารเย็น และเข้าที่พัก" },
+                    { "day": "DAY 3", "time": "07:00", "activity": "อาหารเช้า ณ โรงแรม" },
+                    { "day": "DAY 3", "time": "09:00", "activity": "เดินทางสู่ภูเขาไฟฟูจิ" },
+                    { "day": "DAY 3", "time": "12:00", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 3", "time": "14:00", "activity": "เที่ยวชมทะเลสาบคาวากุจิโกะ" },
+                    { "day": "DAY 3", "time": "18:00", "activity": "รับประทานอาหารเย็น และพักผ่อนตามอัธยาศัย" },
+                    { "day": "DAY 4", "time": "07:00", "activity": "อาหารเช้า" },
+                    { "day": "DAY 4", "time": "09:00", "activity": "เที่ยวช้อปปิ้งที่ย่านชินจูกุและกินซ่า" },
+                    { "day": "DAY 4", "time": "12:00", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 4", "time": "15:00", "activity": "พักผ่อนตามอัธยาศัย หรือเดินเล่นในโตเกียว" },
+                    { "day": "DAY 4", "time": "18:00", "activity": "รับประทานอาหารเย็น" },
+                    { "day": "DAY 5", "time": "07:00", "activity": "อาหารเช้า" },
+                    { "day": "DAY 5", "time": "09:00", "activity": "ออกเดินทางกลับกรุงเทพฯ" },
+                    { "day": "DAY 5", "time": "14:00", "activity": "เดินทางถึงกรุงเทพฯ โดยสวัสดิภาพ" }
+                ],
+                "included": [
+                    "ตั๋วเครื่องบินไป-กลับ",
+                    "ที่พัก",
+                    "อาหาร",
+                    "ค่ารถรับส่ง",
+                    "ค่าเข้าชมสถานที่"
+                ],
+                "excluded": [
+                    "ค่าใช้จ่ายส่วนตัว",
+                    "ทิปไกด์และคนขับรถ"
+                ]
+            },
+            {
+                "id": 28,
+                "name": "แพ็คเกจทัวร์เกาหลี - โซล & เอเวอร์แลนด์",
+                "country": "เกาหลีใต้",
+                "code": "TTC2411551",
+                "duration": "5 วัน 4 คืน",
+                "oldPrice": "39,900 บาท",
+                "newPrice": "38,400 บาท",
+                "promotion": "จองก่อน 60 วัน ลด 1,500 บาท",
+                "description": "เปิดประสบการณ์เที่ยวเกาหลีแบบครบสูตร สนุกสนานกับเครื่องเล่นที่ สวนสนุกเอเวอร์แลนด์ ชมความงามของ พระราชวังเคียงบก ช้อปปิ้งของฝากที่ ตลาดเมียงดง และเดินเล่นสุดชิคที่ ถนนฮงแด",
+                "image": "./images/28.png",
+                "schedule": [
+                    { "day": "DAY 1", "time": "22:00", "activity": "ออกเดินทางจากสนามบินสุวรรณภูมิไปโซล" },
+                    { "day": "DAY 2", "time": "07:00", "activity": "เดินทางถึงสนามบินอินชอน รับประทานอาหารเช้า" },
+                    { "day": "DAY 2", "time": "09:00", "activity": "เยี่ยมชมพระราชวังเคียงบก และพิธีเปลี่ยนเวรยาม" },
+                    { "day": "DAY 2", "time": "12:00", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 2", "time": "14:00", "activity": "เดินเที่ยวหมู่บ้านบุกชอนฮันอก" },
+                    { "day": "DAY 3", "time": "07:00", "activity": "อาหารเช้า ณ โรงแรม" },
+                    { "day": "DAY 3", "time": "09:00", "activity": "เที่ยวสนุกเต็มวันที่สวนสนุกเอเวอร์แลนด์" },
+                    { "day": "DAY 3", "time": "12:00", "activity": "รับประทานอาหารกลางวันในสวนสนุก" },
+                    { "day": "DAY 3", "time": "18:00", "activity": "กลับเข้าที่พัก และรับประทานอาหารเย็น" },
+                    { "day": "DAY 4", "time": "07:00", "activity": "อาหารเช้า" },
+                    { "day": "DAY 4", "time": "09:00", "activity": "ช้อปปิ้งที่ตลาดเมียงดงและถนนฮงแด" },
+                    { "day": "DAY 4", "time": "12:00", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 5", "time": "07:00", "activity": "อาหารเช้า" },
+                    { "day": "DAY 5", "time": "09:00", "activity": "ออกเดินทางกลับกรุงเทพฯ" },
+                    { "day": "DAY 5", "time": "14:00", "activity": "เดินทางถึงกรุงเทพฯ โดยสวัสดิภาพ" }
+                ],
+                "included": [
+                    "ตั๋วเครื่องบินไป-กลับ",
+                    "ที่พัก",
+                    "อาหาร",
+                    "ค่ารถรับส่ง",
+                    "ค่าเข้าชมสถานที่"
+                ],
+                "excluded": [
+                    "ค่าใช้จ่ายส่วนตัว",
+                    "ทิปไกด์และคนขับรถ"
+                ]
+            },
+            {
+                "id": 29,
+                "name": "แพ็คเกจทัวร์ลาว - หลวงพระบางสุดชิล",
+                "country": "ลาว",
+                "code": "TTC2411552",
+                "duration": "3 วัน 2 คืน",
+                "oldPrice": "9,500 บาท",
+                "newPrice": "8,800 บาท",
+                "promotion": "จองก่อน 30 วัน ลด 700 บาท",
+                "description": "สัมผัสเสน่ห์ของ หลวงพระบาง เมืองมรดกโลก ชมความสวยงามของ น้ำตกกวางสี แวะไหว้พระที่ วัดเชียงทอง เที่ยวชม พระราชวังหลวงพระบาง และเดินเล่น ตลาดกลางคืน สัมผัสวิถีชีวิตชาวลาว",
+                "image": "./images/29.png",
+                "schedule": [
+                    { "day": "DAY 1", "time": "07:00", "activity": "ออกเดินทางจากสนามบินสุวรรณภูมิไปหลวงพระบาง" },
+                    { "day": "DAY 1", "time": "10:00", "activity": "เดินทางถึงหลวงพระบาง รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 1", "time": "12:00", "activity": "เที่ยวชมพระราชวังหลวงพระบาง" },
+                    { "day": "DAY 1", "time": "16:00", "activity": "เดินเล่นตลาดกลางคืน" },
+                    { "day": "DAY 1", "time": "18:00", "activity": "รับประทานอาหารเย็น และเข้าที่พัก" },
+                    { "day": "DAY 2", "time": "07:00", "activity": "อาหารเช้า ณ โรงแรม" },
+                    { "day": "DAY 2", "time": "09:00", "activity": "เที่ยวชมวัดเชียงทอง" },
+                    { "day": "DAY 2", "time": "12:00", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 2", "time": "14:00", "activity": "ชมความงามของน้ำตกกวางสี" },
+                    { "day": "DAY 2", "time": "18:00", "activity": "รับประทานอาหารเย็น" },
+                    { "day": "DAY 3", "time": "07:00", "activity": "อาหารเช้า" },
+                    { "day": "DAY 3", "time": "09:00", "activity": "ออกเดินทางกลับกรุงเทพฯ" },
+                    { "day": "DAY 3", "time": "14:00", "activity": "เดินทางถึงกรุงเทพฯ โดยสวัสดิภาพ" }
+                ],
+                "included": [
+                    "ตั๋วเครื่องบินไป-กลับ",
+                    "ที่พัก",
+                    "อาหาร",
+                    "ค่ารถรับส่ง",
+                    "ค่าเข้าชมสถานที่"
+                ],
+                "excluded": [
+                    "ค่าใช้จ่ายส่วนตัว",
+                    "ทิปไกด์และคนขับรถ"
+                ]
+            },
+
+            {
+                "id": 30,
+                "name": "แพ็คเกจทัวร์มาเลเซีย - ปีนัง คาเมรอนไฮแลนด์",
+                "country": "มาเลเซีย",
+                "code": "TTC2411526",
+                "duration": "4 วัน 3 คืน",
+                "oldPrice": "18,900 บาท",
+                "newPrice": "17,900 บาท",
+                "promotion": "จองก่อน 45 วัน ลด 1,000 บาท",
+                "description": "สัมผัสวัฒนธรรมอันงดงามของปีนัง ชมสตรีทอาร์ตที่มีชื่อเสียง เที่ยวชมวัดจีนโบราณ และสัมผัสอากาศเย็นสบายที่คาเมรอนไฮแลนด์ เยี่ยมชมไร่ชาที่กว้างขวาง เพลิดเพลินกับวิวทิวทัศน์ที่สวยงามตลอดการเดินทาง",
+                "image": "./images/30.png",
+                "schedule": [
+                    { "day": "DAY 1", "time": "06:00", "activity": "ออกเดินทางจากสนามบินสุวรรณภูมิ สู่ปีนัง" },
+                    { "day": "DAY 1", "time": "09:30", "activity": "เดินทางถึงปีนัง นำเที่ยวปีนังสตรีทอาร์ท" },
+                    { "day": "DAY 1", "time": "12:30", "activity": "รับประทานอาหารกลางวัน ณ ภัตตาคารท้องถิ่น" },
+                    { "day": "DAY 1", "time": "14:00", "activity": "เที่ยวชมวัดเค็กล็อกซี" },
+                    { "day": "DAY 1", "time": "17:00", "activity": "เช็คอินเข้าที่พัก โรงแรมในปีนัง" },
+                    { "day": "DAY 1", "time": "19:00", "activity": "รับประทานอาหารเย็น และพักผ่อนตามอัธยาศัย" },
+                    { "day": "DAY 2", "time": "07:00", "activity": "อาหารเช้า ณ โรงแรม" },
+                    { "day": "DAY 2", "time": "08:30", "activity": "ออกเดินทางไปคาเมรอนไฮแลนด์" },
+                    { "day": "DAY 2", "time": "12:30", "activity": "รับประทานอาหารกลางวัน ณ ร้านอาหารท้องถิ่น" },
+                    { "day": "DAY 2", "time": "14:00", "activity": "เที่ยวชมไร่ชา คาเมรอนไฮแลนด์" },
+                    { "day": "DAY 2", "time": "17:00", "activity": "เช็คอินเข้าที่พัก รีสอร์ทกลางขุนเขา" },
+                    { "day": "DAY 2", "time": "19:00", "activity": "รับประทานอาหารเย็น และพักผ่อน" },
+                    { "day": "DAY 3", "time": "07:00", "activity": "อาหารเช้า ณ โรงแรม" },
+                    { "day": "DAY 3", "time": "09:00", "activity": "เที่ยวชมตลาดท้องถิ่นของคาเมรอนไฮแลนด์" },
+                    { "day": "DAY 3", "time": "12:00", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 3", "time": "14:00", "activity": "เที่ยวชมสวนสตรอว์เบอร์รี่" },
+                    { "day": "DAY 3", "time": "17:00", "activity": "กลับเข้าที่พัก และพักผ่อนตามอัธยาศัย" },
+                    { "day": "DAY 4", "time": "07:00", "activity": "อาหารเช้า ณ โรงแรม" },
+                    { "day": "DAY 4", "time": "09:00", "activity": "ออกเดินทางกลับปีนัง" },
+                    { "day": "DAY 4", "time": "12:00", "activity": "รับประทานอาหารกลางวัน" },
+                    { "day": "DAY 4", "time": "14:00", "activity": "เดินทางสู่สนามบินปีนัง" },
+                    { "day": "DAY 4", "time": "18:00", "activity": "เดินทางถึงสนามบินสุวรรณภูมิ โดยสวัสดิภาพ" }
+                ],
+                "included": [
+                    "ตั๋วเครื่องบินไป-กลับ กรุงเทพฯ - ปีนัง",
+                    "ที่พักโรงแรม 3 คืน พร้อมอาหารเช้า",
+                    "ค่าเข้าชมสถานที่ทั้งหมด",
+                    "อาหาร 8 มื้อ",
+                    "ไกด์นำเที่ยว",
+                    "ประกันการเดินทาง"
+                ],
+                "excluded": [
+                    "ค่าใช้จ่ายส่วนตัว เช่น ของฝาก เครื่องดื่มแอลกอฮอล์",
+                    "ทิปไกด์และคนขับรถ"
+                ]
+            }
+        ];
+        // ดึงค่า ID จาก URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const tourId = urlParams.get('id');
+
+        // ค้นหาแพ็คเกจที่ตรงกับ ID
+        const tour = tours.find(t => t.id == tourId);
+
+        if (tour) {
+            // แสดงข้อมูลแพ็คเกจ
+            document.getElementById("tourImage").src = tour.image;
+            document.getElementById("tourName").textContent = tour.name;
+            document.getElementById("country").textContent = tour.country;
+            document.getElementById("tourCode").textContent = tour.code;
+            document.getElementById("duration").textContent = tour.duration;
+            document.getElementById("oldPrice").textContent = tour.oldPrice;
+            document.getElementById("newPrice").textContent = tour.newPrice;
+            document.getElementById("description").textContent = tour.description;
+            document.getElementById("bookingLink").href = `booking.html?id=${tour.id}`;
+
+            // แสดงกำหนดการเดินทาง
+            const scheduleDiv = document.getElementById("schedule");
+            let currentDay = "";
+
+            tour.schedule.forEach(event => {
+                // ถ้าวันเปลี่ยน ให้สร้างหัวข้อวันใหม่
+                if (event.day !== currentDay) {
+                    currentDay = event.day;
+
+                    // สร้าง element สำหรับหัวข้อวัน
+                    const dayTitle = document.createElement("h3");
+                    dayTitle.classList.add("day-title"); // ใส่ CSS class เพื่อเพิ่มสไตล์
+                    dayTitle.textContent = currentDay; // ตั้งค่าข้อความเป็นชื่อวัน (DAY 1, DAY 2, ...)
+                    scheduleDiv.appendChild(dayTitle); // เพิ่มเข้าใน scheduleDiv
+                }
+
+                // สร้างรายการกำหนดการเดินทางในวันนั้น ๆ
+                const li = document.createElement("div");
+                li.classList.add("schedule-item"); // ใส่ CSS class เพื่อสไตล์
+                li.innerHTML = `<i class="fas fa-clock"></i> <strong>${event.time}</strong> - ${event.activity}`;
+                scheduleDiv.appendChild(li); // เพิ่มเข้าไปใน container หลัก
+            });
+
+
+            // แสดงอัตราค่าบริการที่รวม
+            document.getElementById("includedList").innerHTML = tour.included.map(item => `<li>${item}</li>`).join('');
+
+            // แสดงอัตราค่าบริการที่ไม่รวม
+            document.getElementById("excludedList").innerHTML = tour.excluded.map(item => `<li class="excluded">${item}</li>`).join('');
+        }
+        document.getElementById("oldPrice").textContent = `฿${selectedTour.oldPrice}`;
+        document.getElementById("newPrice").textContent = `฿${selectedTour.newPrice}`;
+
+    </script>
+</body>
+
+</html>

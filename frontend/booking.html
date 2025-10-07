@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8">
+  <title>จองแพคเกจทัวร์</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100%;
+      font-family: sans-serif;
+      background: linear-gradient(135deg, #2A004E, #A1E3F9, #F14A00);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header {
+      background-color: #3674B5;
+      border-bottom: 1px solid #ccc;
+    }
+
+    .top-nav {
+      width: 100%;
+      padding: 10px 40px;
+      /* เว้นระยะห่างจากขอบหน้าจอด้านซ้ายและขวา 40px */
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-sizing: border-box;
+      /* ป้องกัน padding ส่งผลต่อขนาด */
+    }
+
+    .top-nav-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-left: 0;
+      /* ชิดซ้ายโดยมี padding จาก .top-nav ควบคุม */
+    }
+
+    .top-nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-right: 0;
+      /* ชิดขวาโดยมี padding จาก .top-nav ควบคุม */
+    }
+
+
+    .logo a {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      gap: 8px;
+      color: #A1E3F9;
+      font-weight: bold;
+      font-size: 1.4rem;
+    }
+
+    .logo img {
+      height: 40px;
+      width: auto;
+    }
+
+    .nav-link {
+      color: #A1E3F9;
+      text-decoration: none;
+      font-size: 1rem;
+      padding: 5px 8px;
+      border-radius: 3px;
+    }
+
+    .nav-link:hover {
+      background-color: #578FCA;
+      color: #333;
+    }
+
+    .hamburger {
+      width: 30px;
+      height: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .hamburger span {
+      display: block;
+      height: 3px;
+      background-color: #A1E3F9;
+      border-radius: 2px;
+    }
+
+    .menu {
+      position: absolute;
+      top: 50px;
+      right: 0;
+      width: 200px;
+      background-color: #fff;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      display: none;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+      z-index: 999;
+    }
+
+    .menu.show {
+      display: block;
+    }
+
+    .menu ul {
+      list-style: none;
+      padding: 10px;
+    }
+
+    .menu ul li {
+      margin-bottom: 10px;
+    }
+
+    .menu ul li:last-child {
+      margin-bottom: 0;
+    }
+
+    .menu ul li a,
+    .menu ul li button {
+      display: block;
+      width: 100%;
+      text-decoration: none;
+      color: #333;
+      font-size: 0.9rem;
+      background: none;
+      border: none;
+      text-align: left;
+      padding: 5px 0;
+      cursor: pointer;
+    }
+
+    .menu ul li button {
+      background-color: #0066ff;
+      color: #fff;
+      padding: 8px;
+      border-radius: 4px;
+      text-align: center;
+    }
+
+    .menu ul li button:hover {
+      background-color: #0052cc;
+    }
+
+    .menu ul li a:hover {
+      background-color: #f0f0f0;
+    }
+
+    .progress-bar {
+      display: flex;
+      justify-content: space-between;
+      background-color: #4FC3F7;
+      padding: 10px;
+      border-radius: 10px;
+      margin: 20px auto;
+      width: 90%;
+      max-width: 800px;
+      font-weight: bold;
+    }
+
+    .progress-bar div {
+      flex: 1;
+      text-align: center;
+      padding: 10px;
+      border-radius: 5px;
+    }
+
+    .active-step {
+      background-color: #424242;
+      color: white;
+    }
+
+    .content {
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .booking-container {
+      background-color: rgba(255, 255, 255, 0.5);
+      border-radius: 10px;
+      padding: 20px;
+      width: 100%;
+      max-width: 800px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    /* ปรับให้ภาพอยู่ซ้าย และข้อความอยู่ขวา */
+    .package-container {
+      margin-top: 10px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      /* ระยะห่างระหว่างรูปกับข้อความ */
+      padding: 15px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.95);
+    }
+
+    .package-image {
+      width: 150px;
+      /* ปรับขนาดให้เหมาะสม */
+      height: auto;
+      border-radius: 10px;
+      /* ทำให้ขอบมน */
+      display: block;
+    }
+
+    .package-info {
+      flex: 1;
+      /* ขยายให้เต็มพื้นที่ */
+      max-width: 600px;
+    }
+
+    .package-info h3 {
+      margin-bottom: 10px;
+    }
+
+  
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      font-weight: bold;
+      display: block;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .btn {
+      background-color: #28a745;
+      color: white;
+      width: 100%;
+      padding: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      border: none;
+      font-size: 1rem;
+      margin-top: 10px;
+    }
+
+    .btn:hover {
+      background-color: #218838;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .edit-icon {
+      color: #007bff;
+      cursor: pointer;
+      margin-left: 10px;
+    }
+
+    .edit-icon:hover {
+      color: #0056b3;
+    }
+
+    .confirm-btn {
+      background-color: #28a745;
+      color: white;
+      padding: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      width: 48%;
+    }
+
+    .back-btn:hover {
+      background-color: #d32f2f;
+    }
+
+    .confirm-btn:hover {
+      background-color: #218838;
+    }
+
+    .confirm-payment {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .confirm-btn {
+      background-color: #28a745;
+      color: white;
+      padding: 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      width: 100%;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .payment-card {
+      background: #f9f9f9;
+      padding: 25px;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      margin-bottom: 10px;
+
+    }
+
+    .payment-options label {
+      display: block;
+      margin: 5px 0;
+      cursor: pointer;
+    }
+
+    .payment-buttons {
+      margin-top: 15px;
+    }
+
+    .btn {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .confirm-btn {
+      background-color: green;
+      color: white;
+    }
+
+    .back-btn {
+      background-color: gray;
+      color: white;
+    }
+
+    .file-upload {
+      display: block;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="top-nav">
+      <div class="top-nav-left">
+        <div class="logo">
+          <a href="index.html">
+            <img src="images/logo.png" alt="Logo" />ทัวร์พาเที่ยว
+          </a>
+        </div>
+        <a href="index.html" class="nav-link">หน้าหลัก</a>
+        <a href="tours.html" class="nav-link">ค้นหาแพ็คเกจทัวร์</a>
+        <a href="#" class="nav-link">เกี่ยวกับเรา</a>
+      </div>
+      <div class="top-nav-right">
+        <a href="#" class="nav-link"><i class="fas fa-shopping-cart"></i></a>
+        <a href="login.html" class="nav-link">เข้าสู่ระบบ</a>
+        <a href="register.html" class="nav-link">สมัครสมาชิก</a>
+        <div class="hamburger" onclick="toggleMenu()">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <div class="menu" id="popupMenu">
+          <ul>
+            <li><a href="#">การจองของฉัน</a></li>
+            <li><a href="login.html"><button>เข้าสู่ระบบ</button></a></li>
+            <li><a href="register.html"><button>สร้างบัญชีผู้ใช้</button></a></li>
+            <li><a href="profile.html">ตั้งค่าบัญชี</a></li>
+            <li><a href="#">ลงประกาศที่พัก</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="progress-bar" id="progressBar">
+    <div id="step1" class="active-step">1. กรอกข้อมูล</div>
+    <div id="step2">2. ยืนยันการจอง</div>
+    <div id="step3">3. ชำระเงิน</div>
+  </div>
+
+  <div class="content">
+    <div class="booking-container" id="bookingContainer">
+
+      <div id="formSection">
+        <div class="package-detail" id="selectedPackageDetail"></div>
+
+        <h3>กรอกข้อมูลการจอง</h3>
+        <div class="form-group">
+          <label for="travelDate">วันที่เดินทาง</label>
+          <input type="date" id="travelDate" required>
+        </div>
+        <div class="form-group">
+          <label>จำนวนผู้เดินทาง</label>
+          <input type="number" id="adult" placeholder="ผู้ใหญ่" min="0" required oninput="calculateTotalPrice()">
+          <input type="number" id="child" placeholder="เด็ก" min="0" style="margin-top: 5px;"
+            oninput="calculateTotalPrice()">
+        </div>
+        <div class="form-group">
+          <label for="fullName">ชื่อผู้จอง</label>
+          <input type="text" id="fullName" placeholder="ชื่อ นามสกุล" required>
+        </div>
+        <div class="form-group">
+          <label for="phone">เบอร์โทรศัพท์</label>
+          <input type="tel" id="phone" placeholder="กรุณาระบุหมายเลขโทรศัพท์" required>
+        </div>
+        <div class="form-group">
+          <label for="email">อีเมล์</label>
+          <input type="email" id="email" placeholder="กรุณาระบุอีเมล์" required>
+        </div>
+        <p><strong>ราคารวม:</strong> <span id="totalPriceDisplay">0 บาท</span></p>
+
+        <button class="btn" onclick="showConfirmation()">ถัดไป</button>
+      </div>
+
+      <!-- STEP 2: ยืนยันการจอง -->
+      <div id="confirmationSection" class="hidden">
+        <h3>ยืนยันการจอง</h3>
+
+        <!-- ✅ เปลี่ยนจาก selectedPackageDetail เป็น confirmPackageDetail -->
+        <div class="package-detail" id="confirmPackageDetail"></div>
+
+        <p><strong>วันที่เดินทาง:</strong> <span id="displayTravelDate"></span></p>
+        <p><strong>ผู้ใหญ่:</strong> <span id="displayAdult"></span> คน</p>
+        <p><strong>เด็ก:</strong> <span id="displayChild"></span> คน</p>
+        <p><strong>ชื่อผู้จอง:</strong> <span id="displayFullName"></span></p>
+        <p><strong>เบอร์โทรศัพท์:</strong> <span id="displayPhone"></span></p>
+        <p><strong>อีเมล์:</strong> <span id="displayEmail"></span></p>
+        <p><strong>ราคารวม:</strong> <span id="displayTotalPrice">0 บาท</span></p>
+
+        <button class="btn" onclick="confirmBooking()">ยืนยัน</button>
+      </div>
+
+    </div>
+
+    <script>
+      function toggleMenu() {
+        document.getElementById('popupMenu').classList.toggle('show');
+      }
+      const tours = [
+        {
+          "id": 1,
+          "name": "แพ็คเกจทัวร์เขาใหญ่ - ฟาร์มโชคชัย & ปาลิโอ",
+          "country": "ไทย",
+          "code": "TTC2411495",
+          "duration": "2 วัน 1 คืน",
+          "oldPrice": "4,999 บาท",
+          "newPrice": "4,499 บาท",
+          "promotion": "จองก่อน 30 วัน รับส่วนลด 500 บาท",
+          "description": "สัมผัสธรรมชาติใกล้กรุงเทพฯ กับฟาร์มโชคชัยและบรรยากาศสไตล์ยุโรปที่ปาลิโอเขาใหญ่ พักผ่อนในรีสอร์ทสุดหรู พร้อมกิจกรรมสนุก ๆ เช่น ขี่ม้า ดูโชว์รีดนมวัว และชมวิวธรรมชาติของอุทยานแห่งชาติเขาใหญ่",
+          "image": "./images/2.png",
+
+        },
+        {
+          "id": 2,
+          "name": "แพ็คเกจทัวร์สุโขทัย - เมืองมรดกโลก",
+          "country": "ไทย",
+          "code": "TTC2411496",
+          "duration": "3 วัน 2 คืน",
+          "oldPrice": "6,999 บาท",
+          "newPrice": "6,299 บาท",
+          "promotion": "จองก่อน 60 วัน ลด 10%",
+          "description": "ท่องเที่ยวเมืองมรดกโลก สัมผัสความงดงามของโบราณสถาน และเรียนรู้ประวัติศาสตร์ไทย พร้อมเดินเล่นตลาดโบราณ ชิมอาหารท้องถิ่นที่หาทานได้ยาก",
+          "image": "./images/3.png",
+
+        },
+        {
+          "id": 3,
+          "name": "แพ็คเกจทัวร์หัวหิน - ชะอำ",
+          "country": "ไทย",
+          "code": "TTC2411497",
+          "duration": "2 วัน 1 คืน",
+          "oldPrice": "3,999 บาท",
+          "newPrice": "3,699 บาท",
+          "promotion": "จองก่อน 30 วัน รับส่วนลด 300 บาท",
+          "description": "เพลิดเพลินกับชายหาดหัวหิน เมืองตากอากาศยอดนิยมของไทย เที่ยวชมตลาดน้ำหัวหิน สนุกสนานกับสวนน้ำวานา นาวา และสัมผัสบรรยากาศย้อนยุคที่เพลินวาน",
+          "image": "./images/4.png",
+
+        },
+
+        {
+          "id": 4,
+          "name": "แพ็คเกจทัวร์ตราด - เกาะช้าง",
+          "country": "ไทย",
+          "code": "TTC2411527",
+          "duration": "3 วัน 2 คืน",
+          "oldPrice": "7,500 บาท",
+          "newPrice": "7,000 บาท",
+          "promotion": "จองล่วงหน้า 30 วัน ลด 500 บาท",
+          "description": "ผ่อนคลายกับทะเลอันสวยงามของเกาะช้าง สนุกกับกิจกรรมชายหาด ดำน้ำดูปะการัง ชมวิถีชีวิตของชาวประมง และสัมผัสธรรมชาติที่น้ำตกคลองพลู",
+          "image": "./images/5.png",
+
+        },
+        {
+          "id": 5,
+          "name": "แพ็คเกจทัวร์น่าน - ปัว & ดอยเสมอดาว",
+          "country": "ไทย",
+          "code": "TTC2411528",
+          "duration": "3 วัน 2 คืน",
+          "oldPrice": "6,800 บาท",
+          "newPrice": "6,200 บาท",
+          "promotion": "จองก่อน 45 วัน ลด 600 บาท",
+          "description": "สัมผัสเสน่ห์ของเมืองน่าน เที่ยวชมวัดเก่าแก่ สัมผัสทะเลหมอกที่ดอยเสมอดาว และขับรถเที่ยวเส้นทางถนนลอยฟ้าบ่อเกลือที่สวยงาม",
+          "image": "./images/6.png",
+
+        }, {
+          "id": 6,
+          "name": "แพ็คเกจทัวร์แม่ฮ่องสอน - ปาย & ปางอุ๋ง",
+          "country": "ไทย",
+          "code": "TTC2411529",
+          "duration": "4 วัน 3 คืน",
+          "oldPrice": "9,500 บาท",
+          "newPrice": "8,700 บาท",
+          "promotion": "จองล่วงหน้า 30 วัน ลด 800 บาท",
+          "description": "เที่ยวเหนือสุดแดนไทย สัมผัสอากาศหนาวเย็นที่ปางอุ๋ง ล่องแพชมธรรมชาติ ชิมชาในหมู่บ้านรักไทย และเดินเล่นถนนคนเดินปายที่ขึ้นชื่อ",
+          "image": "./images/7.png",
+
+        }, {
+          "id": 7,
+          "name": "แพ็คเกจทัวร์อุบลราชธานี - สามพันโบก & วัดสิรินธรวราราม",
+          "country": "ไทย",
+          "code": "TTC2411530",
+          "duration": "3 วัน 2 คืน",
+          "oldPrice": "6,900 บาท",
+          "newPrice": "6,400 บาท",
+          "promotion": "จองก่อน 30 วัน ลด 500 บาท",
+          "description": "ท่องเที่ยวดินแดนมหัศจรรย์ของสามพันโบก ชมความงามของแสงแรกที่ผาแต้ม และเยี่ยมชมวัดสิรินธรวรารามภูพร้าว วัดที่มีการตกแต่งแสงไฟงดงามยามค่ำคืน",
+          "image": "./images/8.png",
+
+        },
+        {
+          "id": 8,
+          "name": "แพ็คเกจทัวร์เขาค้อ - ภูทับเบิก",
+          "country": "ไทย",
+          "code": "TTC2411531",
+          "duration": "3 วัน 2 คืน",
+          "oldPrice": "6,500 บาท",
+          "newPrice": "5,800 บาท",
+          "promotion": "จองก่อน 45 วัน ลด 700 บาท",
+          "description": "สัมผัสอากาศหนาวเย็นและวิวทะเลหมอกสุดอลังการที่ภูทับเบิกและเขาค้อ เที่ยวชมพระธาตุผาซ่อนแก้ว และแวะเยี่ยมชมทุ่งกังหันลมที่เต็มไปด้วยทุ่งดอกไม้และบรรยากาศสดชื่น",
+          "image": "./images/9.png",
+
+        },
+        {
+          "id": 9,
+          "name": "แพ็คเกจทัวร์เกาะสมุย - เกาะพะงัน & เกาะเต่า",
+          "country": "ไทย",
+          "code": "TTC2411532",
+          "duration": "4 วัน 3 คืน",
+          "oldPrice": "12,900 บาท",
+          "newPrice": "11,900 บาท",
+          "promotion": "จองก่อน 60 วัน ลด 1,000 บาท",
+          "description": "เพลิดเพลินกับทะเลอันงดงามของเกาะสมุย สนุกกับปาร์ตี้ฟูลมูนที่เกาะพะงัน และดำดิ่งสู่โลกใต้ทะเลที่เกาะเต่า พร้อมชมวิวพาโนรามาที่จุดชมวิวลาดเกาะเต่า",
+          "image": "./images/10.png",
+
+        }, {
+          "id": 10,
+          "name": "แพ็คเกจทัวร์ระนอง - เกาะนาวโอพี",
+          "country": "ไทย",
+          "code": "TTC2411533",
+          "duration": "3 วัน 2 คืน",
+          "oldPrice": "10,500 บาท",
+          "newPrice": "9,700 บาท",
+          "promotion": "จองก่อน 30 วัน ลด 800 บาท",
+          "description": "เที่ยวชมธรรมชาติที่เกาะนาวโอพี ชายหาดสีขาวน้ำทะเลใส สนุกกับการดำน้ำดูปะการัง และสัมผัสการแช่น้ำพุร้อนธรรมชาติที่บ่อน้ำพุร้อนรักษะวาริน",
+          "image": "./images/11.png",
+
+        }, {
+          "id": 11,
+          "name": "แพ็คเกจทัวร์บาหลี - วิหารอูลูวาตู & ทะเลสาบบาตูร์",
+          "country": "อินโดนีเซีย",
+          "code": "TTC2411534",
+          "duration": "4 วัน 3 คืน",
+          "oldPrice": "18,900 บาท",
+          "newPrice": "17,900 บาท",
+          "promotion": "จองก่อน 45 วัน ลด 1,000 บาท",
+          "description": "สัมผัสมนต์เสน่ห์แห่งบาหลี เที่ยวชมวิหารทานาล็อตที่ตั้งอยู่กลางทะเล แวะเยี่ยมชมหมู่บ้านอูบุด และชมวิวสุดตระการตาของทะเลสาบบาตูร์",
+          "image": "./images/12.png",
+
+        },
+        {
+          "id": 12,
+          "name": "แพ็คเกจทัวร์ฮ่องกง - ดิสนีย์แลนด์ & วัดแชกง",
+          "country": "ฮ่องกง",
+          "code": "TTC2411535",
+          "duration": "3 วัน 2 คืน",
+          "oldPrice": "22,900 บาท",
+          "newPrice": "21,400 บาท",
+          "promotion": "จองก่อน 60 วัน ลด 1,500 บาท",
+          "description": "สนุกสนานไปกับโลกแห่งจินตนาการที่ฮ่องกงดิสนีย์แลนด์ เพลิดเพลินกับเครื่องเล่นสุดตื่นเต้น เดินเที่ยวชมเมืองฮ่องกงจาก วิคตอเรียพีค และเสริมสิริมงคลที่ วัดแชกง สุดท้าย ช้อปปิ้งที่ย่านดัง จิมซาจุ่ย",
+          "image": "./images/13.png",
+
+        },
+        {
+          "id": 13,
+          "name": "แพ็คเกจทัวร์ไต้หวัน - ไทเป & ทะเลสาบสุริยันจันทรา",
+          "country": "ไต้หวัน",
+          "code": "TTC2411536",
+          "duration": "4 วัน 3 คืน",
+          "oldPrice": "19,900 บาท",
+          "newPrice": "18,700 บาท",
+          "promotion": "จองก่อน 45 วัน ลด 1,200 บาท",
+          "description": "สัมผัสเสน่ห์ของไทเป ชมวิวที่ ตึกไทเป 101 เดินเที่ยวอุทยานหินธรรมชาติ เย่หลิว ล่องเรือชมความงามของ ทะเลสาบสุริยันจันทรา และชิมอาหารท้องถิ่นที่ ตลาดกลางคืนซีเหมินติง",
+          "image": "./images/14.png",
+
+        }, {
+          "id": 14,
+          "name": "แพ็คเกจทัวร์จีน - คุนหมิง & แชงกรีล่า",
+          "country": "จีน",
+          "code": "TTC2411537",
+          "duration": "5 วัน 4 คืน",
+          "oldPrice": "24,900 บาท",
+          "newPrice": "23,400 บาท",
+          "promotion": "จองก่อน 60 วัน ลด 1,500 บาท",
+          "description": "สัมผัสธรรมชาติและวัฒนธรรมอันงดงามของจีน เที่ยวชมสวนสาธารณะตงชวนที่มีวิวทุ่งนาหลากสี เยือนเมืองโบราณลี่เจียง เดินเล่นในเมืองเก่าที่ได้รับการขึ้นทะเบียนเป็นมรดกโลก พักค้างคืนที่แชงกรีล่า เมืองแห่งความฝัน และตื่นตาตื่นใจกับหุบเขาพระจันทร์สีน้ำเงินที่งดงามราวกับภาพวาด",
+          "image": "./images/15.png",
+
+        },
+        {
+          "id": 15,
+          "name": "แพ็คเกจทัวร์อินเดีย - พุทธคยา & พาราณสี",
+          "country": "อินเดีย",
+          "code": "TTC2411538",
+          "duration": "5 วัน 4 คืน",
+          "oldPrice": "26,900 บาท",
+          "newPrice": "24,900 บาท",
+          "promotion": "จองก่อน 60 วัน ลด 2,000 บาท",
+          "description": "เดินทางตามรอยพระพุทธศาสนา เยือนพุทธคยา สถานที่ตรัสรู้ของพระพุทธเจ้า ชมร่องรอยพระพุทธบาท และร่วมพิธีสวดมนต์ที่ วัดไทยพุทธคยา สัมผัสมนต์ขลังของ แม่น้ำคงคา ล่องเรือชมวิถีชีวิตของชาวอินเดียริมฝั่งแม่น้ำศักดิ์สิทธิ์",
+          "image": "./images/16.png",
+
+        },
+        {
+          "id": 16,
+          "name": "แพ็คเกจทัวร์มัลดีฟส์ - พักรีสอร์ทกลางน้ำ",
+          "country": "มัลดีฟส์",
+          "code": "TTC2411539",
+          "duration": "4 วัน 3 คืน",
+          "oldPrice": "45,900 บาท",
+          "newPrice": "43,900 บาท",
+          "promotion": "จองก่อน 60 วัน ลด 2,000 บาท",
+          "description": "สัมผัสสวรรค์แห่งท้องทะเล พักรีสอร์ทกลางน้ำสุดหรู เพลิดเพลินกับวิวทะเลสีฟ้าคราม ดำน้ำชมปะการังแสนสวย และล่องเรือยอร์ชชมพระอาทิตย์ตกดินสุดโรแมนติก",
+          "image": "./images/17.png",
+
+        },
+        {
+          "id": 17,
+          "name": "แพ็คเกจทัวร์ตุรกี - คัปปาโดเกีย & ปามุคคาเล่",
+          "country": "ตุรกี",
+          "code": "TTC2411540",
+          "duration": "8 วัน 7 คืน",
+          "oldPrice": "69,900 บาท",
+          "newPrice": "66,900 บาท",
+          "promotion": "จองก่อน 90 วัน ลด 3,000 บาท",
+          "description": "เดินทางสู่ตุรกี ดินแดนแห่งอารยธรรม เยือนคัปปาโดเกีย ดินแดนหินรูปทรงแปลกตา ล่องบอลลูนชมวิวเหนือเมืองเก่า เที่ยวปราสาทปุยฝ้ายปามุคคาเล่ แช่น้ำแร่ธรรมชาติ และเยือนมัสยิดสีฟ้า หนึ่งในแลนด์มาร์คของอิสตันบูล",
+          "image": "./images/18.png",
+
+        }, {
+          "id": 18,
+          "name": "แพ็คเกจทัวร์ฝรั่งเศส - ปารีส & พระราชวังแวร์ซายส์",
+          "country": "ฝรั่งเศส",
+          "code": "TTC2411541",
+          "duration": "6 วัน 5 คืน",
+          "oldPrice": "75,900 บาท",
+          "newPrice": "72,900 บาท",
+          "promotion": "จองก่อน 90 วัน ลด 3,000 บาท",
+          "description": "ดื่มด่ำกับมนต์เสน่ห์แห่งปารีส ชมหอไอเฟล แลนด์มาร์คสำคัญของฝรั่งเศส เที่ยวชมความอลังการของ พระราชวังแวร์ซายส์ เยือน พิพิธภัณฑ์ลูฟวร์ ที่เก็บรักษาผลงานศิลปะระดับโลก และเดินช้อปปิ้งบนถนน ช็องเซลีเซ่ ถนนสายแฟชั่นสุดหรู",
+          "image": "./images/19.png",
+
+        }, {
+          "id": 19,
+          "name": "แพ็คเกจทัวร์ออสเตรเลีย - ซิดนีย์ & บลูเมาเท่นส์",
+          "country": "ออสเตรเลีย",
+          "code": "TTC2411542",
+          "duration": "5 วัน 4 คืน",
+          "oldPrice": "69,900 บาท",
+          "newPrice": "67,400 บาท",
+          "promotion": "จองก่อน 90 วัน ลด 2,500 บาท",
+          "description": "สัมผัสมนต์เสน่ห์ของออสเตรเลีย เยี่ยมชมแลนด์มาร์คชื่อดัง ซิดนีย์โอเปร่าเฮ้าส์ และ สะพานฮาร์เบอร์บริดจ์ ตะลุยธรรมชาติสุดอลังการที่ อุทยานบลูเมาเท่นส์ พร้อมพักผ่อนที่ หาดบอนได ชายหาดสุดฮิปของซิดนีย์",
+          "image": "./images/20.png",
+        },
+        {
+          "id": 20,
+          "name": "แพ็คเกจทัวร์นิวซีแลนด์ - เกาะเหนือ & โรโตรัว",
+          "country": "นิวซีแลนด์",
+          "code": "TTC2411543",
+          "duration": "7 วัน 6 คืน",
+          "oldPrice": "85,900 บาท",
+          "newPrice": "81,900 บาท",
+          "promotion": "จองก่อน 90 วัน ลด 4,000 บาท",
+          "description": "เดินทางสู่ เกาะเหนือของนิวซีแลนด์ ดินแดนแห่งธรรมชาติและวัฒนธรรม เยี่ยมชมเมือง โอ๊คแลนด์ เมืองที่มีท่าเรือสวยงามที่สุด แวะชมความมหัศจรรย์ของ ถ้ำหนอนเรืองแสงไวโตโม่ และสัมผัสบ่อน้ำพุร้อนธรรมชาติที่ โรโตรัว",
+          "image": "./images/21.png",
+
+        }, {
+          "id": 21,
+          "name": "แพ็คเกจทัวร์กระบี่ - ทะเลแหวกสุดฟิน",
+          "country": "ไทย",
+          "code": "TTC2411544",
+          "duration": "3 วัน 2 คืน",
+          "oldPrice": "6,500 บาท",
+          "newPrice": "6,000 บาท",
+          "promotion": "จองก่อน 30 วัน ลด 500 บาท",
+          "description": "สัมผัสความงามของ ทะเลแหวก ปรากฏการณ์ธรรมชาติสุดมหัศจรรย์ เที่ยว เกาะห้อง กับน้ำทะเลสีเขียวมรกต เดินเล่นบน หาดไร่เลย์ และเยี่ยมชม ถ้ำพระนาง ที่มีตำนานเก่าแก่",
+          "image": "./images/1.png",
+
+        },
+        {
+          "id": 22,
+          "name": "แพ็คเกจทัวร์เชียงใหม่ - ดอยอินทนนท์ & แม่กำปอง",
+          "country": "ไทย",
+          "code": "TTC2411545",
+          "duration": "3 วัน 2 คืน",
+          "oldPrice": "5,900 บาท",
+          "newPrice": "5,400 บาท",
+          "promotion": "จองก่อน 30 วัน ลด 500 บาท",
+          "description": "เดินทางสัมผัสอากาศเย็นสบายบน ดอยอินทนนท์ จุดสูงสุดของประเทศไทย เยี่ยมชมหมู่บ้านน่ารัก แม่กำปอง ดื่มด่ำบรรยากาศธรรมชาติ เที่ยวชม วัดพระธาตุดอยสุเทพ และเดินเล่น ถนนคนเดินท่าแพ ชมวิถีชีวิตชาวเชียงใหม่",
+          "image": "./images/22.png",
+
+        }, {
+          "id": 23,
+          "name": "แพ็คเกจทัวร์พัทยา - เกาะล้านสุดคุ้ม",
+          "country": "ไทย",
+          "code": "TTC2411546",
+          "duration": "2 วัน 1 คืน",
+          "oldPrice": "3,900 บาท",
+          "newPrice": "3,600 บาท",
+          "promotion": "จองก่อน 15 วัน ลด 300 บาท",
+          "description": "พักผ่อนใกล้กรุงเทพฯ กับทริป พัทยา - เกาะล้าน เล่นน้ำทะเลใสที่ หาดตาแหวน เที่ยวชม ตลาดน้ำ 4 ภาค และชมวิวเมืองพัทยาที่ เขาพระตำหนัก เหมาะสำหรับวันหยุดสั้น ๆ",
+          "image": "./images/23.png",
+
+        },
+        {
+          "id": 24,
+          "name": "แพ็คเกจทัวร์ภูเก็ต - เกาะพีพี & เกาะไข่",
+          "country": "ไทย",
+          "code": "TTC2411547",
+          "duration": "3 วัน 2 คืน",
+          "oldPrice": "7,500 บาท",
+          "newPrice": "6,800 บาท",
+          "promotion": "จองก่อน 30 วัน ลด 700 บาท",
+          "description": "ทริปสุดคุ้มกับการเที่ยวทะเลใต้ เที่ยว เกาะพีพี น้ำใส หาดทรายขาว สนุกกับกิจกรรมดำน้ำที่ เกาะไข่ ชมบรรยากาศเมืองภูเก็ตที่ หาดป่าตอง และขึ้นจุดชมวิว เขารัง มองเห็นวิวทะเลแบบพาโนรามา",
+          "image": "./images/24.png",
+
+        },
+        {
+          "id": 25,
+          "name": "แพ็คเกจทัวร์เวียดนาม - ดานัง ฮอยอัน บาน่าฮิลล์",
+          "country": "เวียดนาม",
+          "code": "TTC2411548",
+          "duration": "4 วัน 3 คืน",
+          "oldPrice": "12,900 บาท",
+          "newPrice": "11,900 บาท",
+          "promotion": "จองก่อน 45 วัน ลด 1,000 บาท",
+          "description": "เที่ยว เวียดนามกลาง สัมผัสเสน่ห์เมืองโบราณ ฮอยอัน ชม สะพานมือทอง แลนด์มาร์คที่โด่งดังระดับโลก เพลิดเพลินกับบรรยากาศของ บาน่าฮิลล์ และพักผ่อนริมทะเลที่ หาดมีเคว",
+          "image": "./images/25.png",
+
+        },
+        {
+          "id": 26,
+          "name": "แพ็คเกจทัวร์สิงคโปร์ - ยูนิเวอร์แซล & การ์เด้นบายเดอะเบย์",
+          "country": "สิงคโปร์",
+          "code": "TTC2411549",
+          "duration": "3 วัน 2 คืน",
+          "oldPrice": "17,900 บาท",
+          "newPrice": "16,700 บาท",
+          "promotion": "จองก่อน 30 วัน ลด 1,200 บาท",
+          "description": "ทริปสุดคุ้ม เที่ยวครบทุกไฮไลต์ของ สิงคโปร์ สนุกกับเครื่องเล่นระดับโลกที่ ยูนิเวอร์แซลสตูดิโอ ชมสวนพฤกษศาสตร์แห่งอนาคตที่ การ์เด้นบายเดอะเบย์ ถ่ายรูปกับ เมอร์ไลออนพาร์ค และชมวิวเมืองจาก มารีน่าเบย์แซนด์",
+          "image": "./images/26.png",
+
+        },
+        {
+          "id": 27,
+          "name": "แพ็คเกจทัวร์ญี่ปุ่น - โตเกียว ฟูจิ ช้อปปิ้งชินจูกุ",
+          "country": "ญี่ปุ่น",
+          "code": "TTC2411550",
+          "duration": "5 วัน 4 คืน",
+          "oldPrice": "45,900 บาท",
+          "newPrice": "43,900 บาท",
+          "promotion": "จองก่อน 60 วัน ลด 2,000 บาท",
+          "description": "สัมผัสบรรยากาศญี่ปุ่นที่แสนโรแมนติก เที่ยว ภูเขาไฟฟูจิ สัญลักษณ์ของประเทศญี่ปุ่น เยี่ยมชมวัดเก่าแก่ อาซากุสะ เดินเล่นริม ทะเลสาบคาวากุจิโกะ และช้อปปิ้งจุใจที่ ย่านชินจูกุ",
+          "image": "./images/27.png",
+        },
+        {
+          "id": 28,
+          "name": "แพ็คเกจทัวร์เกาหลี - โซล & เอเวอร์แลนด์",
+          "country": "เกาหลีใต้",
+          "code": "TTC2411551",
+          "duration": "5 วัน 4 คืน",
+          "oldPrice": "39,900 บาท",
+          "newPrice": "38,400 บาท",
+          "promotion": "จองก่อน 60 วัน ลด 1,500 บาท",
+          "description": "เปิดประสบการณ์เที่ยวเกาหลีแบบครบสูตร สนุกสนานกับเครื่องเล่นที่ สวนสนุกเอเวอร์แลนด์ ชมความงามของ พระราชวังเคียงบก ช้อปปิ้งของฝากที่ ตลาดเมียงดง และเดินเล่นสุดชิคที่ ถนนฮงแด",
+          "image": "./images/28.png",
+
+        },
+        {
+          "id": 29,
+          "name": "แพ็คเกจทัวร์ลาว - หลวงพระบางสุดชิล",
+          "country": "ลาว",
+          "code": "TTC2411552",
+          "duration": "3 วัน 2 คืน",
+          "oldPrice": "9,500 บาท",
+          "newPrice": "8,800 บาท",
+          "promotion": "จองก่อน 30 วัน ลด 700 บาท",
+          "description": "สัมผัสเสน่ห์ของ หลวงพระบาง เมืองมรดกโลก ชมความสวยงามของ น้ำตกกวางสี แวะไหว้พระที่ วัดเชียงทอง เที่ยวชม พระราชวังหลวงพระบาง และเดินเล่น ตลาดกลางคืน สัมผัสวิถีชีวิตชาวลาว",
+          "image": "./images/29.png",
+        },
+
+        {
+          "id": 30,
+          "name": "แพ็คเกจทัวร์มาเลเซีย - ปีนัง คาเมรอนไฮแลนด์",
+          "country": "มาเลเซีย",
+          "code": "TTC2411526",
+          "duration": "4 วัน 3 คืน",
+          "oldPrice": "18,900 บาท",
+          "newPrice": "17,900 บาท",
+          "promotion": "จองก่อน 45 วัน ลด 1,000 บาท",
+          "description": "สัมผัสวัฒนธรรมอันงดงามของปีนัง ชมสตรีทอาร์ตที่มีชื่อเสียง เที่ยวชมวัดจีนโบราณ และสัมผัสอากาศเย็นสบายที่คาเมรอนไฮแลนด์ เยี่ยมชมไร่ชาที่กว้างขวาง เพลิดเพลินกับวิวทิวทัศน์ที่สวยงามตลอดการเดินทาง",
+          "image": "./images/30.png",
+
+        }
+
+      ];
+
+      // ดึง id จาก URL
+      const urlParams = new URLSearchParams(window.location.search);
+      const tourId = parseInt(urlParams.get("id"));
+      let selectedTour = tours.find(t => t.id === tourId);
+
+      // แสดงแพ็คเกจที่เลือก
+      function displaySelectedPackage() {
+        const selectedPackageDetail = document.getElementById("selectedPackageDetail");
+
+        if (selectedTour) {
+          selectedPackageDetail.innerHTML = `
+          <div class="package-container">
+            <img src="${selectedTour.image}" alt="${selectedTour.name}" class="package-image">
+            <div class="package-info">
+              <h3>แพ็คเกจที่เลือก</h3>
+              <p><strong>${selectedTour.name}</strong></p>
+              <p>${selectedTour.description}</p>
+              <p><strong>ราคา:</strong> <del>${selectedTour.oldPrice}</del> <strong>${selectedTour.newPrice}</strong></p>
+            </div>
+          </div>
+        `;
+        } else {
+          selectedPackageDetail.innerHTML = `<p style="color: red;">❌ ไม่พบข้อมูลแพ็คเกจ กรุณาเลือกใหม่</p>`;
+        }
+      }
+      // คำนวณราคารวม
+      function calculateTotalPrice() {
+        if (!selectedTour) return;
+        const adult = parseInt(document.getElementById('adult').value) || 0;
+        const child = parseInt(document.getElementById('child').value) || 0;
+        const totalPrice = (adult + child) * parseFloat(selectedTour.newPrice.replace(/[^\d]/g, ''));
+        const totalcount = (adult + child);
+        document.getElementById('totalPriceDisplay').textContent = totalPrice.toLocaleString() + ' บาท';
+        document.getElementById('totalPriceDisplay').textContent = totalPrice.toLocaleString() + ' บาท';
+      }
+      function calculateTotalCount() {
+        // ดึงจำนวนผู้ใหญ่และเด็กจากอินพุต
+        const adult = parseInt(document.getElementById('adult')?.value) || 0;
+        const child = parseInt(document.getElementById('child')?.value) || 0;
+
+        // ✅ ตรวจสอบว่า input ไม่มี NaN
+        if (isNaN(adult)) adult = 0;
+        if (isNaN(child)) child = 0;
+
+        // ✅ คำนวณจำนวนคนทั้งหมด
+        const totalCount = adult + child;
+
+        // ✅ ตรวจสอบว่า element totalCountDisplay มีอยู่ก่อนอัปเดตค่า
+        const totalCountElement = document.getElementById('totalCountDisplay');
+        if (totalCountElement) {
+          totalCountElement.textContent = `${totalCount} คน`;
+        } else {
+          console.warn("⚠️ Warning: totalCountDisplay element ไม่พบใน DOM");
+        }
+
+        return totalCount; // ✅ คืนค่าจำนวนคน
+      }
+
+
+
+
+      function showConfirmation() {
+        document.getElementById('formSection').classList.add('hidden');
+        document.getElementById('confirmationSection').classList.remove('hidden');
+
+        document.getElementById('displayTravelDate').textContent = document.getElementById('travelDate').value;
+        document.getElementById('displayAdult').textContent = document.getElementById('adult').value;
+        document.getElementById('displayChild').textContent = document.getElementById('child').value;
+        document.getElementById('displayFullName').textContent = document.getElementById('fullName').value;
+        document.getElementById('displayPhone').textContent = document.getElementById('phone').value;
+        document.getElementById('displayEmail').textContent = document.getElementById('email').value;
+        document.getElementById('displayTotalPrice').textContent = document.getElementById('totalPriceDisplay').textContent;
+
+        // ✅ คัดลอกข้อมูลแพ็คเกจจาก Step 1 ไปยัง Step 2
+        document.getElementById('confirmPackageDetail').innerHTML = document.getElementById('selectedPackageDetail').innerHTML;
+
+        document.getElementById('formSection').style.display = 'none';
+        document.getElementById('confirmationSection').style.display = 'block';
+
+        document.getElementById('step1').classList.remove('active-step');
+        document.getElementById('step2').classList.add('active-step');
+      }
+
+      function editField(fieldId) {
+        const field = document.getElementById(fieldId);
+        if (field) {
+          field.focus();
+          document.getElementById('confirmationSection').style.display = 'none';
+          document.getElementById('formSection').style.display = 'block';
+          document.getElementById('step2').classList.remove('active-step');
+          document.getElementById('step1').classList.add('active-step');
+        }
+      }
+      function confirmBooking() {
+        // เปลี่ยน Progress-bar ไป Step 3
+        document.getElementById('step2').classList.remove('active-step');
+        document.getElementById('step3').classList.add('active-step');
+
+        // ✅ คำนวณจำนวนคนทั้งหมด
+        const totalCount = calculateTotalCount();
+
+        // ดึงข้อมูลจาก Step 1 และ Step 2
+        const packageName = selectedTour.name;
+        const packagePrice = parseFloat(selectedTour.newPrice.replace(/[^\d]/g, '')) || 0; // แปลงเป็นตัวเลข
+        const travelDate = document.getElementById('travelDate').value;
+        const fullName = document.getElementById('fullName').value;
+        const email = document.getElementById('email').value;
+        const phone = document.getElementById('phone').value;
+
+        // ✅ ตรวจสอบว่ามีข้อมูลจำนวนคนก่อนคำนวณราคา
+        if (isNaN(totalCount) || totalCount <= 0) {
+          alert("กรุณากรอกจำนวนผู้เดินทางอย่างน้อย 1 คน");
+          return;
+        }
+
+        // ✅ คำนวณราคารวมทั้งหมด
+        const totalPrice = (packagePrice * totalCount).toLocaleString();
+
+        // ✅ ตรวจสอบว่ามี element 'totalCountDisplay' หรือไม่
+        if (document.getElementById('totalCountDisplay')) {
+          document.getElementById('totalCountDisplay').textContent = `${totalCount} คน`;
+        } else {
+          console.warn("⚠️ Warning: ไม่พบ 'totalCountDisplay' ใน DOM");
+        }
+
+        // อัปเดตเนื้อหาหน้า Step 3 (ชำระเงิน)
+        document.getElementById('bookingContainer').innerHTML = `
+        <div class="payment-container">
+            <h2 class="payment-header">💳 ชำระเงิน</h2>
+
+            <!-- รายละเอียดแพ็คเกจ -->
+            <div class="package-container">
+            <img src="${selectedTour.image}" alt="${selectedTour.name}" class="package-image">
+            <div class="package-info">
+              <h3>แพ็คเกจที่เลือก</h3>
+              <p><strong>${selectedTour.name}</strong></p>
+              <p>${selectedTour.description}</p>
+              <p><strong>ราคา:</strong> <del>${selectedTour.oldPrice}</del> <strong>${selectedTour.newPrice}</strong></p>
+            </div>
+          </div>
+
+            <!-- ข้อมูลส่วนตัว -->
+            <div class="payment-card">
+                <h3>👤 ข้อมูลผู้จอง</h3>
+                <p><strong>ชื่อ-นามสกุล:</strong> ${fullName}</p>
+                <p><strong>อีเมล:</strong> ${email}</p>
+                <p><strong>เบอร์โทรศัพท์:</strong> ${phone}</p>
+                <p><strong>👥 จำนวนผู้เดินทางทั้งหมด:</strong> ${totalCount} คน</p>
+                <p class="total-price"><strong>💰 ราคารวมทั้งหมด:</strong> ${totalPrice} บาท</p>
+            </div>
+
+            <!-- วิธีการชำระเงิน -->
+            <div class="payment-card">
+                <h3>💰 วิธีการชำระเงิน</h3>
+                <div class="payment-options">
+                    <label class="payment-option"><input type="radio" name="paymentMethod" value="credit_card" checked> 💳 บัตรเครดิต</label>
+                    <label class="payment-option"><input type="radio" name="paymentMethod" value="bank_transfer"> 🏦 โอนเงิน</label>
+                    <label class="payment-option"><input type="radio" name="paymentMethod" value="qr_code"> 📱 สแกน QR Code</label>
+                </div>
+            </div>
+             <!-- ฟอร์มบัตรเครดิต -->
+            <div id="credit_card_form" class="payment-card">
+                <h3>📌 กรอกข้อมูลบัตรเครดิต</h3>
+                <label>หมายเลขบัตร: <input type="text" placeholder="xxxx-xxxx-xxxx-xxxx"></label>
+                <label>วันหมดอายุ: <input type="text" placeholder="MM/YY"></label>
+                <label>CVV: <input type="text" placeholder="xxx"></label>
+            </div>
+
+            <!-- ข้อมูลโอนเงิน -->
+            <div id="bank_transfer_info" class="payment-card hidden">
+                <h3>🏦 ข้อมูลบัญชีโอนเงิน</h3>
+                <p>📌 เลขบัญชี: <strong>123-456-789</strong></p>
+                <p>📌 ชื่อบัญชี: <strong>บจก. ทดสอบ</strong></p>
+                <p>📌 ธนาคาร: <strong>ไทยพาณิชย์</strong></p>
+            </div>
+
+            <!-- QR Code -->
+            <div id="qr_code_info" class="payment-card hidden">
+                <h3>📱 สแกน QR Code เพื่อชำระเงิน</h3>
+                <img src="https://via.placeholder.com/200" alt="QR Code">
+            </div>
+            <!-- อัปโหลดหลักฐานการโอนเงิน -->
+            <div class="payment-card">
+                <h3>📂 อัปโหลดหลักฐานการโอนเงิน</h3>
+                <input type="file" id="paymentProof" accept="image/*" class="file-upload">
+            </div>
+
+            <!-- ปุ่มยืนยันและย้อนกลับ -->
+            <div class="payment-buttons">
+                <button class="btn confirm-btn" onclick="processPayment()">✅ ยืนยันการชำระเงิน</button>
+            </div>
+        </div>
+    `;
+        // เพิ่ม Event Listener ให้ Radio Button
+        document.querySelectorAll('input[name="paymentMethod"]').forEach(input => {
+          input.addEventListener('change', updatePaymentForm);
+        });
+        const paymentMethods = document.getElementsByName("paymentMethod");
+        const creditCardForm = document.getElementById("credit_card_form");
+        const bankTransferInfo = document.getElementById("bank_transfer_info");
+        const qrCodeInfo = document.getElementById("qr_code_info");
+        updatePaymentForm(); // เรียกครั้งแรกให้แสดงค่าที่เลือก
+      }
+
+      function updatePaymentForm() {
+    let selectedValue = document.querySelector('input[name="paymentMethod"]:checked').value;
+
+    // ดึง Element และตรวจสอบว่าแต่ละ Element มีอยู่ก่อน
+    let creditCardForm = document.getElementById("credit_card_form");
+    let bankTransferInfo = document.getElementById("bank_transfer_info");
+    let qrCodeInfo = document.getElementById("qr_code_info");
+    let paymentProofSection = document.getElementById("payment_proof_section");
+
+    if (creditCardForm) creditCardForm.classList.add("hidden");
+    if (bankTransferInfo) bankTransferInfo.classList.add("hidden");
+    if (qrCodeInfo) qrCodeInfo.classList.add("hidden");
+    if (paymentProofSection) paymentProofSection.classList.add("hidden");
+
+    // แสดงฟอร์มที่เกี่ยวข้องเฉพาะเมื่อ Element นั้นมีอยู่
+    if (selectedValue === "credit_card" && creditCardForm) {
+        creditCardForm.classList.remove("hidden");
+    } else if (selectedValue === "bank_transfer") {
+        if (bankTransferInfo) bankTransferInfo.classList.remove("hidden");
+        if (paymentProofSection) paymentProofSection.classList.remove("hidden");
+    } else if (selectedValue === "qr_code") {
+        if (qrCodeInfo) qrCodeInfo.classList.remove("hidden");
+        if (paymentProofSection) paymentProofSection.classList.remove("hidden");
+    }
+}
+
+
+      // ฟังก์ชันยืนยันการชำระเงิน
+      function processPayment() {
+        alert("✅ การชำระเงินเสร็จสมบูรณ์! ขอบคุณที่ใช้บริการ");
+        window.location.href = "index.html"; // กลับไปหน้าแรก
+      }
+
+
+      displaySelectedPackage();
+    </script>
+
+</body>
+
+</html>

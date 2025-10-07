@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สมัครสมาชิก</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"/>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: sans-serif;
+            background: linear-gradient(135deg, #2A004E, #A1E3F9, #F14A00);
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #3674B5;
+            border-bottom: 1px solid #ccc;
+            position: relative;
+            z-index: 10;
+        }
+
+        .top-nav {
+            width: 100%;
+            padding: 10px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-sizing: border-box;
+        }
+
+        .top-nav-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .top-nav-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo a {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            gap: 8px;
+            color: #A1E3F9;
+            font-weight: bold;
+            font-size: 1.4rem;
+        }
+
+        .logo img {
+            height: 40px;
+        }
+
+        .nav-link {
+            color: #A1E3F9;
+            text-decoration: none;
+            font-size: 1rem;
+            padding: 5px 8px;
+            border-radius: 3px;
+        }
+
+        .nav-link:hover {
+            background-color: #578FCA;
+            color: #333;
+        }
+
+        .hamburger {
+            width: 30px;
+            height: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            display: block;
+            height: 3px;
+            background-color: #A1E3F9;
+            border-radius: 2px;
+        }
+
+        .menu {
+            position: absolute;
+            top: 60px;
+            right: 20px;
+            width: 200px;
+            background-color: #fff;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            display: none;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+        }
+
+        .menu.show {
+            display: block;
+        }
+
+        .menu ul {
+            list-style: none;
+            padding: 10px;
+            margin: 0;
+        }
+
+        .menu ul li {
+            margin-bottom: 10px;
+        }
+
+        .menu ul li a {
+            text-decoration: none;
+            color: #333;
+            font-size: 1rem;
+            padding: 8px 12px;
+            display: block;
+            border-radius: 5px;
+        }
+
+        .menu ul li a:hover {
+            background-color: #f0f0f0;
+        }
+
+        .register-container {
+            background-color: rgba(255, 255, 255, 0.5);
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            width: 100%;
+            max-width: 600px;
+            margin: 40px auto;
+        }
+
+        .register-container h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #444;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .row > div {
+            flex: 1;
+        }
+
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .checkbox-container input[type="checkbox"] {
+            margin-right: 10px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #578FCA;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background-color: #3674B5;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="top-nav">
+            <div class="top-nav-left">
+                <div class="logo">
+                    <a href="index.html">
+                        <img src="images/logo.png" alt="Logo" />ทัวร์พาเที่ยว
+                    </a>
+                </div>
+                <a href="index.html" class="nav-link">หน้าหลัก</a>
+                <a href="tours.html" class="nav-link">ค้นหาแพ็คเกจทัวร์</a>
+                <a href="#" class="nav-link">เกี่ยวกับเรา</a>
+            </div>
+            <div class="top-nav-right">
+                <a href="#" class="nav-link"><i class="fas fa-shopping-cart"></i></a>
+                <a href="login.html" class="nav-link">เข้าสู่ระบบ</a>
+                <a href="register.html" class="nav-link">สมัครสมาชิก</a>
+                <div class="hamburger" onclick="toggleMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+        <div class="menu" id="popupMenu">
+            <ul>
+                <li><a href="#">การจองของฉัน</a></li>
+                <li><a href="login.html">เข้าสู่ระบบ</a></li>
+                <li><a href="register.html">สมัครสมาชิก</a></li>
+                <li><a href="profile.html">ตั้งค่าบัญชี</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="register-container">
+        <h2>สมัครสมาชิก</h2>
+        <form id="registerForm">
+            <div class="form-group">
+                <label>ชื่อ-นามสกุล (ภาษาไทย)</label>
+                <input type="text" id="name" required>
+            </div>
+            <div class="form-group">
+                <label>ชื่อ-นามสกุล (ภาษาอังกฤษ)</label>
+                <input type="text" id="englishname" required>
+            </div>
+            <div class="row">
+                <div class="form-group">
+                    <label>เพศ</label>
+                    <select id="gender" required>
+                        <option value="">-- เลือกเพศ --</option>
+                        <option value="ชาย">ชาย</option>
+                        <option value="หญิง">หญิง</option>
+                        <option value="ไม่ระบุ">ไม่ระบุ</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>วันเดือนปีเกิด</label>
+                    <input type="date" id="dob" required>
+                    <small id="dob-error" style="color: red; display: none;">คุณต้องมีอายุอย่างน้อย 18 ปี</small>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>สัญชาติ</label>
+                <input type="text" id="nationality" required>
+            </div>
+            <div class="form-group">
+                <label>หมายเลขบัตรประชาชน/หนังสือเดินทาง</label>
+                <input type="text" id="idNumber" required>
+            </div>
+            <div class="form-group">
+                <label>หมายเลขโทรศัพท์</label>
+                <input type="tel" id="phone" required>
+            </div>
+            <div class="form-group">
+                <label>อีเมล</label>
+                <input type="email" id="email" required>
+            </div>
+            <div class="form-group">
+                <label>ที่อยู่ปัจจุบัน</label>
+                <textarea id="address" rows="3" required></textarea>
+            </div>
+            <div class="form-group">
+                <label>ชื่อผู้ใช้ (Username)</label>
+                <input type="text" id="username" required>
+            </div>
+            <div class="form-group">
+                <label>รหัสผ่าน</label>
+                <input type="password" id="password" required>
+            </div>
+            <div class="form-group">
+                <label>ยืนยันรหัสผ่าน</label>
+                <input type="password" id="confirmPassword" required>
+            </div>
+            <div class="checkbox-container">
+                <input type="checkbox" id="terms" required>
+                <label for="terms">ยอมรับเงื่อนไขการใช้งาน</label>
+            </div>
+            <button type="submit" class="btn">สมัครสมาชิก</button>
+        </form>
+    </div>
+
+    <script>
+        function toggleMenu() {
+          const menu = document.getElementById('popupMenu');
+          menu.classList.toggle('show');
+        }
+        document.getElementById('dob').addEventListener('change', function () {
+    const dobInput = this.value;
+    const dob = new Date(dobInput);
+    const today = new Date();
+    const age = today.getFullYear() - dob.getFullYear();
+    
+    // คำนวณให้แน่ใจว่าครบ 18 ปีเต็ม (ตรวจสอบเดือนและวันเกิด)
+    const isUnderage = (today.getMonth() < dob.getMonth()) || 
+                       (today.getMonth() === dob.getMonth() && today.getDate() < dob.getDate());
+    
+    const finalAge = isUnderage ? age - 1 : age;
+
+    const errorText = document.getElementById('dob-error');
+    const submitBtn = document.getElementById('submit-btn');
+
+    if (finalAge < 18) {
+        errorText.style.display = 'block';
+        submitBtn.disabled = true;
+    } else {
+        errorText.style.display = 'none';
+        submitBtn.disabled = false;
+    }
+});
+        document.getElementById('registerForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('name').value;
+          const englishname = document.getElementById('englishname').value;
+          const gender = document.getElementById('gender').value;
+          const dob = document.getElementById('dob').value;
+          const nationality = document.getElementById('nationality').value;
+          const idNumber = document.getElementById('idNumber').value;
+          const phone = document.getElementById('phone').value;
+          const email = document.getElementById('email').value;
+          const address = document.getElementById('address').value;
+          const username = document.getElementById('username').value;
+          const password = document.getElementById('password').value;
+          const confirmPassword = document.getElementById('confirmPassword').value;
+          const termsAccepted = document.getElementById('terms').checked;
+    
+          if (password !== confirmPassword) {
+            alert('รหัสผ่านไม่ตรงกัน');
+            return;
+          }
+    
+          if (!termsAccepted) {
+            alert('กรุณายอมรับเงื่อนไขการใช้งาน');
+            return;
+          }
+    
+          const user = {
+            name, englishname, gender, dob, nationality, idNumber, phone, email, address, username, password
+          };
+    
+          localStorage.setItem('user', JSON.stringify(user));
+          alert('สมัครสมาชิกสำเร็จ! กรุณาเข้าสู่ระบบ');
+          window.location.href = 'login.html';
+        });
+    </script>
+</body>
+</html>
